@@ -1,6 +1,15 @@
 "use strict";
 
 const crypto = require("crypto");
+
+// Initialize PDF.js graphics APIs for Node.js and Vercel.
+const canvas = require("@napi-rs/canvas");
+
+globalThis.DOMMatrix ??= canvas.DOMMatrix;
+globalThis.ImageData ??= canvas.ImageData;
+globalThis.Path2D ??= canvas.Path2D;
+
+// Load PDF parser after graphics APIs are initialized.
 const { PDFParse } = require("pdf-parse");
 
 const {
