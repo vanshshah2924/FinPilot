@@ -95,11 +95,15 @@ const wrap = (fn) => async (req, res, next) => {
   try {
     await fn(req, res, next);
   } catch (error) {
-    console.error(
-      "IMPORT ERROR:",
-      error.name || "Error",
-      error.code || ""
-    );
+    console.error("IMPORT ERROR:", {
+  name: error?.name || "Error",
+  code: error?.code || null,
+  stage: error?.importStage || "unknown",
+  stackFrames: String(error?.stack || "")
+    .split("\n")
+    .filter(line => /^\s*at\s/.test(line))
+    .slice(0, 10),
+});
 
     if (res.headersSent) {
       return next(error);

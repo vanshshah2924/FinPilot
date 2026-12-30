@@ -2454,6 +2454,7 @@ function chooseBestResult(candidates) {
 // MAIN PDF PARSER
 // ==========================================
 
+
 async function parsePdf(
   buffer,
   options = {}
@@ -2488,6 +2489,7 @@ async function parsePdf(
   }
 
   let parser;
+  let stage = "initialization";
 
   try {
     // ====================================
@@ -2506,11 +2508,15 @@ async function parsePdf(
         options.password;
     }
 
+    stage = "parser-initialization";
+
     parser = new PDFParse(parserOptions);
 
     // ====================================
     // PDF INFORMATION
     // ====================================
+
+    stage = "pdf-information";
 
     const info = await parser.getInfo();
 
@@ -2536,6 +2542,8 @@ async function parsePdf(
     // EXTRACT PDF TEXT
     // ====================================
 
+    stage = "text-extraction";
+
     const textResult =
       await parser.getText({
         cellSeparator: "\t",
@@ -2560,6 +2568,8 @@ async function parsePdf(
     // OCR FALLBACK
     // ====================================
 
+    stage = "ocr-detection";
+
     const readableCharacters = text.replace(
       /[^a-zA-Z0-9]/g,
       ""
@@ -2568,6 +2578,8 @@ async function parsePdf(
     if (
       readableCharacters < totalPages * 40
     ) {
+      stage = "ocr-extraction";
+
       const ocr = await extractOCRText(
         parser,
         totalPages
@@ -2593,6 +2605,8 @@ async function parsePdf(
     // STRUCTURED TABLE EXTRACTION
     // ====================================
 
+    stage = "table-extraction";
+
     let tableResult = null;
 
     if (extractionMethod !== "ocr") {
@@ -2600,6 +2614,8 @@ async function parsePdf(
         await extractTableRecords(parser);
 
       if (tableRecords.length) {
+        stage = "table-transaction-parsing";
+
         tableResult =
           parseRecords(tableRecords);
       }
@@ -2609,11 +2625,15 @@ async function parsePdf(
     // TEXT TRANSACTION EXTRACTION
     // ====================================
 
+    stage = "transaction-extraction";
+
     const textRecords =
       textToRecords(text);
 
     const textParsed =
       parseRecords(textRecords);
+
+    stage = "transaction-result-selection";
 
     const parsed = chooseBestResult([
       tableResult,
@@ -2625,6 +2645,8 @@ async function parsePdf(
         "A transaction table could not be identified safely in this PDF. Download a CSV or Excel version of the statement, or use a clearer PDF."
       );
     }
+
+    stage = "transaction-validation";
 
     if (parsed.unresolvedRows > 0) {
       throw new Error(
@@ -2662,6 +2684,8 @@ async function parsePdf(
     // ADVANCED METADATA EXTRACTION
     // ====================================
 
+    stage = "metadata-extraction";
+
     const metadataResult =
       extractStatementMetadata(
         text,
@@ -2682,6 +2706,8 @@ async function parsePdf(
     // ====================================
     // DEVELOPMENT DIAGNOSTICS
     // ====================================
+
+    stage = "metadata-diagnostics";
 
     // Run after final date normalization.
 
@@ -2704,6 +2730,8 @@ async function parsePdf(
     // VALIDATION WARNINGS
     // ====================================
 
+    stage = "final-validation";
+
     if (!metadata.has_bank_identity) {
       warnings.push(
         "Complete bank identity could not be detected. Account confirmation may be required."
@@ -2723,6 +2751,8 @@ async function parsePdf(
     // ====================================
     // STANDARDIZED RESPONSE
     // ====================================
+
+    stage = "response-generation";
 
     return {
       headers: parsed.headers,
@@ -2752,10 +2782,39 @@ async function parsePdf(
 
       warnings: [...new Set(warnings)],
     };
+
   } catch (error) {
+
+    // ====================================
+    // SAFE ERROR DIAGNOSTICS
+    // ====================================
+
+    if (
+      error &&
+      typeof error === "object" &&
+      Object.isExtensible(error)
+    ) {
+      error.importStage = stage;
+    }
+
+    console.error("[PDF PROCESSING ERROR]", {
+      stage,
+      name: error?.name || "Error",
+      code: error?.code || null,
+
+      stackFrames: String(error?.stack || "")
+        .split("\n")
+        .filter((line) => /^\s*at\s/.test(line))
+        .slice(0, 10),
+    });
+
     const message = String(
       error?.message || ""
     );
+
+    // ====================================
+    // PASSWORD PROTECTION HANDLING
+    // ====================================
 
     if (
       error?.name === "PasswordException" ||
@@ -2770,16 +2829,42 @@ async function parsePdf(
 
       passwordError.requiresPassword = true;
 
+      passwordError.importStage = stage;
+
       throw passwordError;
     }
 
     throw error;
+
   } finally {
+
+    // ====================================
+    // SAFE PDF RESOURCE CLEANUP
+    // ====================================
+
     if (parser) {
-      await parser.destroy();
+      try {
+        await parser.destroy();
+
+      } catch (cleanupError) {
+
+        console.error("[PDF CLEANUP ERROR]", {
+          stage,
+          name: cleanupError?.name || "Error",
+          code: cleanupError?.code || null,
+
+          stackFrames: String(
+            cleanupError?.stack || ""
+          )
+            .split("\n")
+            .filter((line) => /^\s*at\s/.test(line))
+            .slice(0, 5),
+        });
+      }
     }
   }
 }
+
 
 // ==========================================
 // TESTABLE STATEMENT TEXT HELPER
