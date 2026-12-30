@@ -12,6 +12,16 @@ globalThis.Path2D ??= canvas.Path2D;
 // Load PDF parser after graphics APIs are initialized.
 const { PDFParse } = require("pdf-parse");
 
+const path = require("node:path");
+const fs = require("node:fs");
+
+const pdfWorkerPath = path.join(
+  __dirname,
+  "../node_modules/pdf-parse/dist/pdf-parse/cjs/pdf.worker.mjs"
+);
+
+console.log("[PDF Worker] Available:", fs.existsSync(pdfWorkerPath));
+
 const {
   parseBankMetadata,
   normalizeDate,
