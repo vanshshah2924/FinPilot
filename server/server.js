@@ -4,6 +4,9 @@ require("dotenv").config();
 const cors = require("cors");
 const express = require("express");
 const connectDB = require("./config/db");
+const {
+  processDueRules,
+} = require("./services/recurringTransactionService");
 
 const authRoutes = require("./routes/authRoutes");
 const accountRoutes = require("./routes/accountRoutes");
@@ -45,6 +48,22 @@ app.use(
 
 app.use(express.json());
 
+// Ensure database connectivity before processing API requests.
+app.use("/api", async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error("Database connection failed:", error.name);
+
+    res.status(503).json({
+      success: false,
+      message: "Database temporarily unavailable",
+    });
+  }
+});
+
+
 app.use((req, res, next) => {
   console.log(
     `[${new Date().toISOString()}] ${req.method} ${req.path}`
@@ -74,6 +93,37 @@ app.use("/api/auth", securityRoutes);
 app.use("/api/ai", aiRoutes);
 
 // Health check
+// Protected recurring transaction endpoint for cloud scheduling.
+app.get("/api/cron/recurring", async (req, res) => {
+  const secret = process.env.CRON_SECRET;
+
+  if (
+    !secret ||
+    req.headers.authorization !== `Bearer ${secret}`
+  ) {
+    return res.status(401).json({
+      success: false,
+      message: "Unauthorized",
+    });
+  }
+
+  try {
+    const generated = await processDueRules();
+
+    return res.json({
+      success: true,
+      generated,
+    });
+  } catch (error) {
+    console.error("Recurring job failed:", error.name);
+
+    return res.status(500).json({
+      success: false,
+      message: "Recurring job failed",
+    });
+  }
+});
+
 app.get("/", (req, res) => {
   res.json({
     success: true,
@@ -100,4 +150,10 @@ async function startServer() {
   }
 }
 
-startServer();
+// Start the traditional server during local development.
+if (!process.env.VERCEL && require.main === module) {
+  startServer();
+}
+
+// Export Express for Vercel serverless deployment.
+module.exports = app;

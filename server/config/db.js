@@ -1,27 +1,37 @@
 const mongoose = require("mongoose");
 
+let connectionPromise = null;
+
 const connectDB = async () => {
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
+  }
+
+  if (!process.env.MONGO_URI) {
+    throw new Error("MONGO_URI is not configured");
+  }
+
+  if (!connectionPromise) {
+    connectionPromise = mongoose
+      .connect(process.env.MONGO_URI, {
+        serverSelectionTimeoutMS: 10000,
+        maxPoolSize: 10,
+        minPoolSize: 0,
+      })
+      .then((conn) => {
+        console.log("MongoDB Connected:", conn.connection.host);
+        return conn.connection;
+      })
+      .catch((error) => {
+        connectionPromise = null;
+        throw error;
+      });
+  }
+
   try {
-    const conn = await mongoose.connect(process.env.MONGO_URI, {
-      serverSelectionTimeoutMS: 5000,
-    });
-
-    console.log("MongoDB Connected:", conn.connection.host);
-
-    // Check MongoDB replica-set support
-    const result = await mongoose.connection.db.admin().command({
-      hello: 1,
-    });
-
-    console.log("========== MONGODB CHECK ==========");
-    console.log("Replica Set:", result.setName || "Not detected");
-    console.log("Mongos:", result.msg === "isdbgrid");
-    console.log("Session Timeout:", result.logicalSessionTimeoutMinutes);
-    console.log("===================================");
-
-  } catch (error) {
-    console.error("MongoDB Connection Error:", error.message);
-    process.exit(1);
+    return await connectionPromise;
+  } finally {
+    connectionPromise = null;
   }
 };
 
