@@ -1,0 +1,591 @@
+
+/* ---------- FinPilot Notification Theme ---------- */
+/* Scoped colors prevent global CSS from overriding notification text */
+
+.nt-bell,
+.nt-page {
+    --panel: #172536;
+    --panel-soft: #1D3044;
+    --line: rgba(148, 163, 184, 0.16);
+
+    --blue: #10B981;
+    --cyan: #34D399;
+
+    --white: #F8FAFC;
+    --slate: #94A3B8;
+
+    --red: #F87171;
+    --green: #34D399;
+    --amber: #FBBF24;
+
+    color: var(--white);
+}
+
+.nt-muted {
+    color: var(--slate) !important;
+    font-size: 0.85rem;
+}
+
+.nt-error {
+    color: var(--red) !important;
+    font-size: 0.85rem;
+}
+
+.nt-pad {
+    padding: 16px;
+    margin: 0;
+}
+
+/* ---------- Bell ---------- */
+
+.nt-bell {
+    position: relative;
+    display: inline-block;
+}
+
+.nt-bell-btn {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--slate);
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.nt-bell-btn:hover {
+    color: var(--green);
+    border-color: var(--blue);
+    background: rgba(16, 185, 129, 0.08);
+}
+
+.nt-bell-btn:focus-visible,
+.nt-page button:focus-visible,
+.nt-page select:focus-visible,
+.nt-dropdown button:focus-visible,
+.nt-dropdown a:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+.nt-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    box-sizing: border-box;
+    background: var(--red);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* ---------- Dropdown ---------- */
+
+.nt-dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    z-index: 90;
+    width: min(380px, 92vw);
+    background: var(--panel);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 16px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    color: var(--white);
+}
+
+.nt-drop-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.nt-drop-head h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.nt-drop-body {
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.nt-drop-foot {
+    padding: 10px 16px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+}
+
+.nt-drop-foot a {
+    color: var(--green);
+    font-size: 0.88rem;
+    text-decoration: none;
+}
+
+.nt-drop-foot a:hover {
+    color: var(--cyan);
+    text-decoration: underline;
+}
+
+.nt-link {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    font-size: 0.82rem;
+    color: var(--green);
+    cursor: pointer;
+}
+
+.nt-link:hover:not(:disabled) {
+    color: var(--cyan);
+    text-decoration: underline;
+}
+
+.nt-link:disabled {
+    color: var(--slate);
+    cursor: default;
+}
+
+/* ---------- Items ---------- */
+
+.nt-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nt-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--line);
+}
+
+.nt-item:last-child {
+    border-bottom: 0;
+}
+
+.nt-item.unread {
+    background: rgba(16, 185, 129, 0.07);
+}
+
+.nt-item-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 8px 14px 16px;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.nt-item-main:hover {
+    background: rgba(16, 185, 129, 0.08);
+}
+
+.nt-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+}
+
+.nt-icon.info {
+    background: rgba(16, 185, 129, 0.14);
+    color: var(--green);
+}
+
+.nt-icon.success {
+    background: rgba(52, 211, 153, 0.15);
+    color: var(--green);
+}
+
+.nt-icon.warning {
+    background: rgba(251, 191, 36, 0.15);
+    color: var(--amber);
+}
+
+.nt-icon.danger {
+    background: rgba(248, 113, 113, 0.15);
+    color: var(--red);
+}
+
+.nt-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.nt-body strong {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--white);
+}
+
+.nt-msg {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #CBD5E1;
+    word-break: break-word;
+}
+
+.nt-time {
+    font-size: 0.75rem;
+    color: var(--slate);
+}
+
+.nt-dot {
+    flex-shrink: 0;
+    width: 9px;
+    height: 9px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: var(--green);
+}
+
+.nt-x {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin: 10px 8px 0 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--slate);
+    cursor: pointer;
+}
+
+.nt-x:hover {
+    background: rgba(248, 113, 113, 0.12);
+    color: var(--red);
+}
+
+/* ---------- Page ---------- */
+
+.nt-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 900px;
+}
+
+.nt-page h2,
+.nt-page h3,
+.nt-page p {
+    margin: 0;
+    color: inherit;
+}
+
+.nt-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.nt-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 4px !important;
+    color: var(--white);
+}
+
+.nt-section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 14px !important;
+    color: var(--white);
+}
+
+.nt-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.nt-list-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.nt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--white);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.nt-btn:hover:not(:disabled) {
+    border-color: var(--blue);
+    color: var(--green);
+    background: rgba(16, 185, 129, 0.08);
+}
+
+.nt-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.nt-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Tabs ---------- */
+
+.nt-tabs {
+    display: inline-flex;
+    padding: 4px;
+    gap: 4px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+}
+
+.nt-tab {
+    padding: 7px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--slate);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.nt-tab:hover {
+    color: var(--white);
+}
+
+.nt-tab.active {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--green);
+}
+
+/* ---------- Select ---------- */
+
+.nt-select {
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: #101B2B;
+    color: var(--white);
+    font: inherit;
+    font-size: 0.88rem;
+    color-scheme: dark;
+}
+
+.nt-select option {
+    background: #172536;
+    color: var(--white);
+}
+
+.nt-select:disabled {
+    opacity: 0.5;
+}
+
+/* ---------- Empty State ---------- */
+
+.nt-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    padding: 44px 20px;
+    color: var(--slate);
+}
+
+.nt-empty h3 {
+    font-size: 1.05rem;
+    color: var(--white);
+}
+
+.nt-load-error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-color: rgba(248, 113, 113, 0.35);
+}
+
+.nt-load-error p {
+    color: var(--red);
+}
+
+/* ---------- Preferences ---------- */
+
+.nt-prefs {
+    display: flex;
+    flex-direction: column;
+}
+
+.nt-pref {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.nt-pref>div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.nt-pref label {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--white);
+}
+
+.nt-pref.disabled label {
+    color: var(--slate);
+}
+
+.nt-prefs>.nt-muted {
+    padding-top: 14px;
+    line-height: 1.5;
+}
+
+/* ---------- Toggle Switch ---------- */
+
+.nt-switch {
+    -moz-appearance: none;
+    appearance: none;
+    -webkit-appearance: none;
+    flex-shrink: 0;
+    position: relative;
+    width: 44px;
+    height: 24px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.3);
+    cursor: pointer;
+    transition: background 0.2s;
+    margin: 0;
+}
+
+.nt-switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.2s;
+}
+
+.nt-switch:checked {
+    background: var(--blue);
+}
+
+.nt-switch:checked::after {
+    transform: translateX(20px);
+}
+
+.nt-switch:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.nt-switch:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 640px) {
+    .nt-dropdown {
+        position: fixed;
+        left: 8px;
+        right: 8px;
+        top: 64px;
+        width: auto;
+    }
+
+    .nt-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nt-header .nt-btn {
+        width: 100%;
+    }
+
+    .nt-title {
+        font-size: 1.25rem;
+    }
+
+    .nt-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nt-tabs {
+        width: 100%;
+    }
+
+    .nt-tab {
+        flex: 1;
+    }
+
+    .nt-select {
+        width: 100%;
+    }
+
+    .nt-pref {
+        align-items: flex-start;
+    }
+}

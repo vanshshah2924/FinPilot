@@ -1,0 +1,376 @@
+
+/* =========================================================
+   FINPILOT — ANALYTICS PAGE
+   Midnight Navy + Emerald Green
+   Scoped classes: an-*
+========================================================= */
+
+/* ---------- Theme Variables ---------- */
+
+.an-page {
+    --an-text: var(--fp-text, #101B2B);
+    --an-muted: var(--fp-muted, #64748B);
+    --an-panel: var(--fp-surface, #FFFFFF);
+    --an-bg: var(--fp-bg, #F8FAFC);
+    --an-line: var(--fp-border, rgba(16, 27, 43, 0.12));
+
+    --an-green: #10B981;
+    --an-green-light: #34D399;
+    --an-red: #EF4444;
+
+    padding: 24px;
+    color: var(--an-text);
+}
+
+:root[data-theme="dark"] .an-page {
+    --an-text: #F8FAFC;
+    --an-muted: #94A3B8;
+    --an-panel: #172536;
+    --an-bg: #101B2B;
+    --an-line: rgba(148, 163, 184, 0.14);
+}
+
+/* ---------- Box Sizing ---------- */
+
+.an-page *,
+.an-page *::before,
+.an-page *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.an-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.an-head h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--an-text);
+}
+
+.an-head p {
+    margin: 4px 0 0;
+    color: var(--an-muted);
+    font-size: 0.9rem;
+}
+
+/* =========================================================
+   FILTERS
+========================================================= */
+
+.an-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.an-chip {
+    padding: 8px 14px;
+    border-radius: 99px;
+
+    border: 1px solid var(--an-line);
+
+    background: transparent;
+    color: var(--an-text);
+
+    font: inherit;
+    font-size: 0.85rem;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.an-chip:hover {
+    border-color: var(--an-green);
+    background: rgba(16, 185, 129, 0.06);
+}
+
+.an-chip.on {
+    background: linear-gradient(135deg, #10B981, #059669);
+    border-color: transparent;
+    color: #FFFFFF;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.18);
+}
+
+/* Date Filter */
+
+.an-date {
+    background: var(--an-bg);
+    color: var(--an-text);
+
+    border: 1px solid var(--an-line);
+    border-radius: 10px;
+
+    padding: 7px 10px;
+
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.an-date:focus {
+    outline: none;
+    border-color: var(--an-green);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+:root[data-theme="dark"] .an-date {
+    color-scheme: dark;
+}
+
+/* =========================================================
+   SUMMARY CARDS
+========================================================= */
+
+.an-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.an-panel {
+    background: var(--an-panel);
+    border: 1px solid var(--an-line);
+    border-radius: 16px;
+
+    box-shadow: 0 8px 22px rgba(16, 27, 43, 0.05);
+
+    padding: 18px;
+}
+
+:root[data-theme="dark"] .an-panel {
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+}
+
+.an-card small {
+    color: var(--an-muted);
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.an-card h2 {
+    margin: 6px 0 2px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--an-text);
+    word-break: break-word;
+}
+
+/* Positive / Negative / Accent Values */
+
+.an-pos {
+    color: #059669 !important;
+}
+
+:root[data-theme="dark"] .an-pos {
+    color: #34D399 !important;
+}
+
+.an-neg {
+    color: var(--an-red) !important;
+}
+
+.an-cyan {
+    color: #059669 !important;
+}
+
+:root[data-theme="dark"] .an-cyan {
+    color: #34D399 !important;
+}
+
+/* =========================================================
+   CHART GRID
+========================================================= */
+
+.an-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.an-panel h3 {
+    margin: 0 0 12px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--an-text);
+}
+
+.an-chart {
+    width: 100%;
+    height: 280px;
+}
+
+/* =========================================================
+   CHART LEGEND
+========================================================= */
+
+.an-legend-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 7px 0;
+
+    border-bottom: 1px solid var(--an-line);
+
+    font-size: 0.9rem;
+    gap: 8px;
+
+    color: var(--an-text);
+}
+
+.an-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+
+    display: inline-block;
+    margin-right: 8px;
+}
+
+/* =========================================================
+   MUTED TEXT
+========================================================= */
+
+.an-muted {
+    color: var(--an-muted);
+}
+
+/* =========================================================
+   LOADING / EMPTY / ERROR STATES
+========================================================= */
+
+.an-state {
+    text-align: center;
+    padding: 48px 16px;
+    color: var(--an-muted);
+}
+
+.an-error {
+    color: var(--an-red);
+}
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.an-btn {
+    padding: 8px 16px;
+
+    border-radius: 10px;
+    border: 1px solid var(--an-line);
+
+    background: transparent;
+    color: var(--an-text);
+
+    font: inherit;
+    font-weight: 600;
+
+    cursor: pointer;
+    margin-top: 10px;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.an-btn:hover {
+    border-color: var(--an-green);
+    background: rgba(16, 185, 129, 0.08);
+    color: #059669;
+}
+
+:root[data-theme="dark"] .an-btn:hover {
+    color: #34D399;
+}
+
+.an-btn:focus-visible,
+.an-chip:focus-visible,
+.an-date:focus-visible {
+    outline: 2px solid var(--an-green);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 900px) {
+    .an-grid {
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(300px, 1fr)
+        );
+    }
+}
+
+@media (max-width: 600px) {
+    .an-page {
+        padding: 14px;
+    }
+
+    .an-head {
+        align-items: flex-start;
+    }
+
+    .an-head h1 {
+        font-size: 1.4rem;
+    }
+
+    .an-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .an-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .an-panel {
+        padding: 14px;
+    }
+
+    .an-card h2 {
+        font-size: 1.25rem;
+    }
+
+    .an-chart {
+        height: 250px;
+    }
+}
+
+@media (max-width: 380px) {
+    .an-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .an-chip,
+    .an-btn {
+        transition: none;
+    }
+}

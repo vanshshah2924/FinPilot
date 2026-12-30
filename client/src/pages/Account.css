@@ -1,0 +1,646 @@
+
+/* =========================================================
+   FINPILOT ACCOUNT DESIGN SYSTEM
+   Midnight Navy + Emerald Green
+   Scoped classes: ac-*
+========================================================= */
+
+/* ---------- Theme Variables ---------- */
+
+.ac-page,
+.ac-public,
+.ac-notice {
+    --panel: var(--fp-surface, #FFFFFF);
+    --line: var(--fp-border, rgba(16, 27, 43, 0.12));
+
+    --blue: #10B981;
+    --cyan: #34D399;
+
+    --white: var(--fp-text, #101B2B);
+    --slate: var(--fp-muted, #64748B);
+
+    --red: #EF4444;
+    --green: #10B981;
+    --amber: #F59E0B;
+
+    color: var(--white);
+}
+
+/* ---------- Dark Theme ---------- */
+
+:root[data-theme="dark"] .ac-page,
+:root[data-theme="dark"] .ac-public,
+:root[data-theme="dark"] .ac-notice {
+    --panel: #172536;
+    --line: rgba(148, 163, 184, 0.15);
+
+    --white: #F8FAFC;
+    --slate: #94A3B8;
+}
+
+/* ---------- Light Theme ---------- */
+
+:root[data-theme="light"] .ac-page,
+:root[data-theme="light"] .ac-public,
+:root[data-theme="light"] .ac-notice {
+    --panel: #FFFFFF;
+    --line: rgba(16, 27, 43, 0.12);
+
+    --white: #101B2B;
+    --slate: #64748B;
+}
+
+/* =========================================================
+   PAGE STRUCTURE
+========================================================= */
+
+.ac-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 900px;
+}
+
+.ac-page h2,
+.ac-page h3,
+.ac-page p,
+.ac-page span,
+.ac-page strong,
+.ac-public h2,
+.ac-public p {
+    color: inherit;
+    margin: 0;
+}
+
+.ac-muted {
+    color: var(--slate) !important;
+    font-size: 0.85rem;
+}
+
+.ac-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 4px !important;
+    color: var(--white);
+}
+
+.ac-section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 14px !important;
+    color: var(--white);
+}
+
+/* ---------- Cards ---------- */
+
+.ac-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px;
+    min-width: 0;
+    box-shadow: 0 6px 20px rgba(16, 27, 43, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+:root[data-theme="dark"] .ac-card {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.ac-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 18px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.ac-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Primary Button */
+
+.ac-btn.primary {
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.18);
+}
+
+.ac-btn.primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #059669, #047857);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+    transform: translateY(-1px);
+}
+
+/* Ghost Button */
+
+.ac-btn.ghost {
+    background: transparent;
+    border-color: var(--line);
+    color: var(--white);
+}
+
+.ac-btn.ghost:hover:not(:disabled) {
+    border-color: #10B981;
+    background: rgba(16, 185, 129, 0.07);
+    color: #059669;
+}
+
+:root[data-theme="dark"] .ac-btn.ghost:hover:not(:disabled) {
+    color: #34D399;
+}
+
+/* Danger Button */
+
+.ac-btn.ghost.danger-text {
+    color: var(--red);
+}
+
+.ac-btn.ghost.danger-text:hover:not(:disabled) {
+    border-color: var(--red);
+    background: rgba(239, 68, 68, 0.07);
+}
+
+.ac-btn.block {
+    width: 100%;
+}
+
+.ac-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+/* =========================================================
+   FORMS AND INPUTS
+========================================================= */
+
+.ac-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ac-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.ac-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--white);
+}
+
+.ac-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* Input Fields — Light Theme */
+
+.ac-page input:not([type="checkbox"]):not([type="file"]),
+.ac-page select,
+.ac-public input {
+    width: 100%;
+    padding: 10px 12px;
+
+    border-radius: 10px;
+    border: 1px solid var(--line);
+
+    background: #F8FAFC;
+    color: var(--white);
+
+    font: inherit;
+    font-size: 0.92rem;
+
+    box-sizing: border-box;
+    color-scheme: light;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+/* Dark Input Fields */
+
+:root[data-theme="dark"] .ac-page input:not([type="checkbox"]):not([type="file"]),
+:root[data-theme="dark"] .ac-page select,
+:root[data-theme="dark"] .ac-public input {
+    background: #101B2B;
+    color: #F8FAFC;
+    color-scheme: dark;
+}
+
+/* Focus States */
+
+.ac-page button:focus-visible,
+.ac-page input:focus-visible,
+.ac-page select:focus-visible,
+.ac-public button:focus-visible,
+.ac-public input:focus-visible,
+.ac-public a:focus-visible {
+    outline: 2px solid #10B981;
+    outline-offset: 2px;
+}
+
+.ac-page input:focus,
+.ac-page select:focus,
+.ac-public input:focus {
+    border-color: #10B981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+/* Form Messages */
+
+.ac-hint {
+    color: var(--slate) !important;
+    font-size: 0.78rem;
+}
+
+.ac-error {
+    color: var(--red) !important;
+    font-size: 0.85rem;
+}
+
+/* =========================================================
+   NOTICES AND ALERTS
+========================================================= */
+
+.ac-notice {
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+
+    color: #047857;
+    background: rgba(16, 185, 129, 0.09);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+:root[data-theme="dark"] .ac-notice {
+    color: #34D399;
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(52, 211, 153, 0.25);
+}
+
+.ac-notice.floating {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 120;
+
+    background: #ECFDF5;
+    max-width: 90vw;
+}
+
+:root[data-theme="dark"] .ac-notice.floating {
+    background: #12352D;
+}
+
+.ac-notice.error {
+    color: var(--red);
+    background: rgba(239, 68, 68, 0.08);
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+.ac-warn {
+    color: #B45309;
+    background: rgba(251, 191, 36, 0.09);
+    border: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+:root[data-theme="dark"] .ac-warn {
+    color: #FBBF24;
+}
+
+/* =========================================================
+   STATUS PILLS
+========================================================= */
+
+.ac-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.ac-pill.ok {
+    background: rgba(16, 185, 129, 0.13);
+    color: #059669 !important;
+}
+
+:root[data-theme="dark"] .ac-pill.ok {
+    color: #34D399 !important;
+}
+
+.ac-pill.pending {
+    background: rgba(245, 158, 11, 0.13);
+    color: #B45309 !important;
+}
+
+:root[data-theme="dark"] .ac-pill.pending {
+    color: #FBBF24 !important;
+}
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+.ac-profile-head {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.ac-avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+
+    border: 2px solid #10B981;
+}
+
+.ac-avatar.fallback {
+    display: grid;
+    place-items: center;
+
+    background: linear-gradient(135deg, #10B981, #34D399);
+
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #FFFFFF;
+
+    border: 0;
+}
+
+.ac-profile-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.ac-profile-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* =========================================================
+   TOGGLE SWITCH
+========================================================= */
+
+.ac-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.ac-toggle-row:last-child {
+    border-bottom: 0;
+}
+
+.ac-toggle-row div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ac-switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.ac-switch input {
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+
+    position: absolute;
+    margin: 0;
+
+    cursor: pointer;
+    z-index: 1;
+}
+
+.ac-switch span {
+    position: absolute;
+    inset: 0;
+
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.3);
+
+    transition: background 0.15s ease;
+}
+
+.ac-switch span::after {
+    content: "";
+
+    position: absolute;
+    top: 3px;
+    left: 3px;
+
+    width: 18px;
+    height: 18px;
+
+    border-radius: 50%;
+    background: #FFFFFF;
+
+    transition: transform 0.15s ease;
+}
+
+.ac-switch input:checked + span {
+    background: #10B981;
+}
+
+.ac-switch input:checked + span::after {
+    transform: translateX(20px);
+}
+
+.ac-switch input:focus-visible + span {
+    outline: 2px solid #10B981;
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   PUBLIC AUTHENTICATION PAGES
+   Forgot Password / Reset Password / Verify Email
+========================================================= */
+
+.ac-public {
+    min-height: 100vh;
+
+    display: grid;
+    place-items: center;
+
+    padding: 20px;
+
+    background: var(--fp-bg, #F8FAFC);
+}
+
+:root[data-theme="dark"] .ac-public {
+    background: #101B2B;
+}
+
+/* Authentication Card */
+
+.ac-public-card {
+    width: 100%;
+    max-width: 430px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--line);
+    border-radius: 18px;
+
+    padding: 30px;
+
+    box-shadow: 0 24px 60px rgba(16, 27, 43, 0.10);
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+:root[data-theme="dark"] .ac-public-card {
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.30);
+}
+
+.ac-public-card h2 {
+    font-size: 1.4rem;
+    color: var(--white);
+}
+
+.ac-public-center {
+    align-items: center;
+    text-align: center;
+}
+
+/* Authentication Links */
+
+.ac-public-card a.ac-link {
+    color: #059669;
+    text-decoration: none;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+:root[data-theme="dark"] .ac-public-card a.ac-link {
+    color: #34D399;
+}
+
+.ac-public-card a.ac-link:hover {
+    text-decoration: underline;
+}
+
+/* Authentication Icons */
+
+.ac-icon-ok {
+    color: #10B981;
+}
+
+.ac-icon-bad {
+    color: #EF4444;
+}
+
+.ac-icon-info {
+    color: #059669;
+}
+
+:root[data-theme="dark"] .ac-icon-info {
+    color: #34D399;
+}
+
+/* Loading Animation */
+
+.ac-spin {
+    animation: ac-spin 1s linear infinite;
+}
+
+@keyframes ac-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 640px) {
+    .ac-two {
+        grid-template-columns: 1fr;
+    }
+
+    .ac-title {
+        font-size: 1.25rem;
+    }
+
+    .ac-actions .ac-btn {
+        flex: 1;
+    }
+
+    .ac-public-card {
+        padding: 22px;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .ac-btn,
+    .ac-card,
+    .ac-switch span,
+    .ac-switch span::after {
+        transition: none;
+    }
+
+    .ac-spin {
+        animation: none;
+    }
+}

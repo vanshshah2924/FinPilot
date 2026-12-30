@@ -1,0 +1,547 @@
+
+/* =========================================================
+   FINPILOT — DASHBOARD
+   Midnight Navy + Emerald Green
+   Theme tokens from AppLayout.css
+========================================================= */
+
+.dashboard {
+  --db-text: var(--fp-text, #101B2B);
+  --db-muted: var(--fp-muted, #64748B);
+  --db-panel: var(--fp-surface, #FFFFFF);
+  --db-bg: var(--fp-bg, #F8FAFC);
+  --db-border: var(--fp-border, rgba(16, 27, 43, 0.12));
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--db-text);
+  max-width: 1400px;
+}
+
+:root[data-theme="dark"] .dashboard {
+  --db-text: #F8FAFC;
+  --db-muted: #94A3B8;
+  --db-panel: #172536;
+  --db-bg: #101B2B;
+  --db-border: rgba(148, 163, 184, 0.14);
+}
+
+.dashboard h1,
+.dashboard h2,
+.dashboard h3,
+.dashboard p,
+.dashboard span,
+.dashboard strong,
+.dashboard div,
+.dashboard li {
+  color: inherit;
+}
+
+.dashboard h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.dashboard p {
+  margin: 0;
+}
+
+.dashboard ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.db-welcome-title {
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  color: var(--db-text);
+}
+
+.dashboard .db-muted {
+  color: var(--db-muted) !important;
+  font-size: 0.85rem;
+}
+
+.dashboard .db-error {
+  color: #EF4444 !important;
+}
+
+.dashboard .db-empty {
+  color: var(--db-muted);
+  font-size: 0.9rem;
+  padding: 12px 0;
+}
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.db-card {
+  background: var(--db-panel);
+  border: 1px solid var(--db-border);
+  border-radius: 16px;
+  padding: 20px;
+  min-width: 0;
+  box-shadow: 0 6px 20px rgba(16, 27, 43, 0.04);
+}
+
+:root[data-theme="dark"] .db-card {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+}
+
+.db-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.dashboard a.db-link {
+  color: #059669;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+:root[data-theme="dark"] .dashboard a.db-link {
+  color: #34D399;
+}
+
+.dashboard a.db-link:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   LAYOUT GRIDS
+========================================================= */
+
+.db-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.db-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.db-grid-2-1 {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.db-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* =========================================================
+   STAT CARDS
+========================================================= */
+
+.db-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.db-stat-label {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--db-muted) !important;
+}
+
+.db-stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  word-break: break-word;
+  color: var(--db-text);
+}
+
+.db-stat-hint {
+  font-size: 0.75rem;
+  color: var(--db-muted) !important;
+}
+
+/* =========================================================
+   ICON CHIPS
+========================================================= */
+
+.db-chip {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+}
+
+.db-chip.tone-blue {
+  background: rgba(16, 185, 129, 0.10);
+  color: #059669;
+}
+
+.db-chip.tone-green {
+  background: rgba(16, 185, 129, 0.14);
+  color: #059669;
+}
+
+.db-chip.tone-red {
+  background: rgba(248, 113, 113, 0.15);
+  color: #EF4444;
+}
+
+.db-chip.tone-cyan {
+  background: rgba(52, 211, 153, 0.13);
+  color: #059669;
+}
+
+.db-chip.tone-violet {
+  background: rgba(16, 185, 129, 0.09);
+  color: #047857;
+}
+
+:root[data-theme="dark"] .db-chip.tone-blue,
+:root[data-theme="dark"] .db-chip.tone-green,
+:root[data-theme="dark"] .db-chip.tone-cyan,
+:root[data-theme="dark"] .db-chip.tone-violet {
+  color: #34D399;
+}
+
+/* =========================================================
+   CHARTS
+========================================================= */
+
+.db-chart {
+  height: 280px;
+}
+
+.db-donut {
+  position: relative;
+  height: 210px;
+}
+
+.db-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.db-donut-center strong {
+  font-size: 1.15rem;
+  color: var(--db-text);
+}
+
+.db-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+  margin-top: 14px !important;
+}
+
+.db-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.db-legend-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.db-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   LISTS AND TRANSACTIONS
+========================================================= */
+
+.db-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.db-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.db-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.db-row-main .db-muted {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.db-row-title {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--db-text);
+}
+
+.db-row-end {
+  text-align: right;
+}
+
+.dashboard .db-amount {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.dashboard .db-amount.neg,
+.dashboard .db-amount.tx-expense {
+  color: #DC2626;
+}
+
+.dashboard .db-amount.tx-income {
+  color: #059669;
+}
+
+.dashboard .db-amount.tx-transfer {
+  color: #64748B;
+}
+
+:root[data-theme="dark"] .dashboard .db-amount.neg,
+:root[data-theme="dark"] .dashboard .db-amount.tx-expense {
+  color: #F87171;
+}
+
+:root[data-theme="dark"] .dashboard .db-amount.tx-income {
+  color: #34D399;
+}
+
+:root[data-theme="dark"] .dashboard .db-amount.tx-transfer {
+  color: #94A3B8;
+}
+
+/* =========================================================
+   PROGRESS BARS
+========================================================= */
+
+.db-budget {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.db-budget-top,
+.db-budget-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.db-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+}
+
+.db-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.db-bar-fill.ok {
+  background: #10B981;
+}
+
+.db-bar-fill.goal {
+  background: linear-gradient(90deg, #10B981, #34D399);
+}
+
+.db-bar-fill.warn {
+  background: #F59E0B;
+}
+
+.db-bar-fill.over {
+  background: #EF4444;
+}
+
+.dashboard .db-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.dashboard .db-flag.warn {
+  color: #D97706;
+}
+
+.dashboard .db-flag.over {
+  color: #DC2626;
+}
+
+:root[data-theme="dark"] .dashboard .db-flag.warn {
+  color: #FBBF24;
+}
+
+:root[data-theme="dark"] .dashboard .db-flag.over {
+  color: #F87171;
+}
+
+/* =========================================================
+   FINANCIAL HEALTH
+========================================================= */
+
+.db-health {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.db-gauge {
+  position: relative;
+  width: 128px;
+  height: 128px;
+}
+
+.db-gauge-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.db-gauge-text strong {
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--db-text);
+}
+
+.gauge-ok {
+  stroke: #10B981;
+}
+
+.gauge-warn {
+  stroke: #F59E0B;
+}
+
+.gauge-over {
+  stroke: #EF4444;
+}
+
+.dashboard .db-health-label {
+  font-weight: 600;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.dashboard .db-health-label.ok {
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+.dashboard .db-health-label.warn {
+  background: rgba(245, 158, 11, 0.15);
+  color: #B45309;
+}
+
+.dashboard .db-health-label.over {
+  background: rgba(239, 68, 68, 0.12);
+  color: #DC2626;
+}
+
+:root[data-theme="dark"] .dashboard .db-health-label.ok {
+  color: #34D399;
+}
+
+:root[data-theme="dark"] .dashboard .db-health-label.warn {
+  color: #FBBF24;
+}
+
+:root[data-theme="dark"] .dashboard .db-health-label.over {
+  color: #F87171;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1200px) {
+  .db-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .db-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .db-grid-2-1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 640px) {
+  .db-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .db-summary .db-card:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .db-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .db-card {
+    padding: 16px;
+  }
+
+  .db-stat-value {
+    font-size: 1.15rem;
+  }
+
+  .db-chart {
+    height: 240px;
+  }
+
+  .db-welcome-title {
+    font-size: 1.25rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard *,
+  .dashboard *::before,
+  .dashboard *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

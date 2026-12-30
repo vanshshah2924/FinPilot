@@ -1,0 +1,6 @@
+Folder PATH listing
+Volume serial number is A82E-D5F7
+C:\USERS\VANSH\FINPILOT\CLIENT\CLIENT
+Invalid path - \USERS\VANSH\FINPILOT\CLIENT\CLIENT
+No subfolders exist 
+

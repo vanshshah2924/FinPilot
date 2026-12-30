@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+.next/
+
+# Deployment
+.vercel/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Cache
+.cache/
+.vite/
+coverage/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Temporary code backups
+*.before-*
+*.backup
+*.bak
+
+# Temporary backups
+*.backup.*
+*.before-*
+*.bak
+
+# Local repair and diagnostic scripts
+fix-*.cjs
+diagnose-*.cjs
+repair-*.cjs
+
+# Local financial test data
+finpilot-import-test.csv
+
+# Additional build output
+.dist/
+
+# Local financial test files
+finpilot-import-test.csv
+
+# Temporary repair scripts
+fix-*.cjs

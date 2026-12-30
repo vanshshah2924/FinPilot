@@ -1,0 +1,595 @@
+
+/* =========================================================
+   FINPILOT — AI INSIGHTS PAGE
+   Midnight Navy + Emerald Green
+   Scoped classes: ai-*
+   Theme tokens inherited from AppLayout.css
+========================================================= */
+
+/* ---------- Page ---------- */
+
+.ai-page {
+    max-width: 880px;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+
+    color: var(--fp-text, #101B2B);
+}
+
+.ai-page *,
+.ai-page *::before,
+.ai-page *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- Dark Theme ---------- */
+
+:root[data-theme="dark"] .ai-page {
+    color: #F8FAFC;
+}
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.ai-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.ai-top h1 {
+    margin: 0;
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 800;
+    color: var(--fp-text, #101B2B);
+}
+
+.ai-top p {
+    margin: 2px 0 0;
+    font-size: 14px;
+    color: var(--fp-muted, #64748B);
+}
+
+.ai-top__icon {
+    display: grid;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+
+    border-radius: 14px;
+
+    color: #FFFFFF;
+    flex-shrink: 0;
+
+    background: linear-gradient(135deg, #10B981, #059669);
+
+    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.22);
+}
+
+/* =========================================================
+   COMMON CARDS
+========================================================= */
+
+.ai-card {
+    background: var(--fp-surface, #FFFFFF);
+
+    border: 1px solid var(--fp-border, rgba(16, 27, 43, 0.12));
+    border-radius: 18px;
+
+    padding: clamp(16px, 2.4vw, 24px);
+
+    box-shadow: 0 8px 24px rgba(16, 27, 43, 0.04);
+}
+
+.ai-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin: 0 0 14px;
+
+    font-size: 16px;
+    color: var(--fp-text, #101B2B);
+}
+
+.ai-card--soft {
+    background: var(--fp-bg, #F8FAFC);
+}
+
+/* Dark Cards */
+
+:root[data-theme="dark"] .ai-card {
+    background: #172536;
+    border-color: rgba(148, 163, 184, 0.14);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-theme="dark"] .ai-card--soft {
+    background: #101B2B;
+}
+
+:root[data-theme="dark"] .ai-card h3 {
+    color: #F8FAFC;
+}
+
+/* =========================================================
+   AI SUMMARY
+========================================================= */
+
+.ai-summary {
+    border-color: rgba(16, 185, 129, 0.28);
+
+    background: linear-gradient(
+        180deg,
+        #ECFDF5,
+        #FFFFFF
+    );
+}
+
+.ai-summary p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: #1E293B;
+}
+
+:root[data-theme="dark"] .ai-summary {
+    background: linear-gradient(
+        180deg,
+        #163B35,
+        #172536
+    );
+
+    border-color: rgba(52, 211, 153, 0.25);
+}
+
+:root[data-theme="dark"] .ai-summary p {
+    color: #E2E8F0;
+}
+
+/* =========================================================
+   LOADING / EMPTY / INFORMATION STATES
+========================================================= */
+
+.ai-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    padding: 40px 20px;
+
+    text-align: center;
+
+    color: var(--fp-muted, #64748B);
+    font-weight: 600;
+}
+
+.ai-state--info {
+    color: #047857;
+
+    background: #ECFDF5;
+    border-color: #A7F3D0;
+}
+
+:root[data-theme="dark"] .ai-state--info {
+    color: #6EE7B7;
+
+    background: rgba(16, 185, 129, 0.10);
+    border-color: rgba(52, 211, 153, 0.22);
+}
+
+.ai-muted {
+    margin: 8px 0 0;
+
+    font-size: 13px;
+    color: var(--fp-muted, #64748B);
+}
+
+/* =========================================================
+   FILTER CONTROLS
+========================================================= */
+
+.ai-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+
+    gap: 14px;
+    align-items: end;
+}
+
+.ai-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    color: var(--fp-text, #101B2B);
+}
+
+.ai-field select {
+    height: 44px;
+    padding: 0 12px;
+
+    border: 1.5px solid var(--fp-border, rgba(16, 27, 43, 0.12));
+    border-radius: 12px;
+
+    background: var(--fp-bg, #F8FAFC);
+
+    font: 600 14px "Plus Jakarta Sans", system-ui, sans-serif;
+
+    color: var(--fp-text, #101B2B);
+
+    cursor: pointer;
+}
+
+.ai-field select:focus {
+    outline: none;
+
+    border-color: #10B981;
+
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.13);
+}
+
+/* Dark Controls */
+
+:root[data-theme="dark"] .ai-field {
+    color: #E2E8F0;
+}
+
+:root[data-theme="dark"] .ai-field select {
+    background: #101B2B;
+    color: #F8FAFC;
+    border-color: rgba(148, 163, 184, 0.20);
+    color-scheme: dark;
+}
+
+/* =========================================================
+   GENERATE BUTTON
+========================================================= */
+
+.ai-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    height: 44px;
+    padding: 0 20px;
+
+    border: none;
+    border-radius: 12px;
+
+    color: #FFFFFF;
+
+    font: 700 14px "Plus Jakarta Sans", system-ui, sans-serif;
+
+    cursor: pointer;
+
+    background: linear-gradient(135deg, #10B981, #059669);
+
+    box-shadow: 0 8px 18px rgba(16, 185, 129, 0.20);
+
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.ai-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #059669, #047857);
+
+    box-shadow: 0 10px 22px rgba(16, 185, 129, 0.28);
+
+    transform: translateY(-1px);
+}
+
+.ai-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.ai-btn:focus-visible {
+    outline: 3px solid rgba(16, 185, 129, 0.40);
+    outline-offset: 2px;
+}
+
+/* Inline Validation Error */
+
+.ai-err-inline {
+    grid-column: 1 / -1;
+
+    margin: 0;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    color: #DC2626;
+}
+
+/* =========================================================
+   ERROR NOTICE
+========================================================= */
+
+.ai-note {
+    padding: 12px 16px;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ai-note--err {
+    color: #B91C1C;
+
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+}
+
+:root[data-theme="dark"] .ai-note--err {
+    color: #FCA5A5;
+
+    background: rgba(239, 68, 68, 0.10);
+    border-color: rgba(248, 113, 113, 0.25);
+}
+
+/* =========================================================
+   FINANCIAL STATISTICS
+========================================================= */
+
+.ai-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+
+    gap: 12px;
+}
+
+.ai-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    padding: 14px;
+
+    border-radius: 14px;
+
+    background: var(--fp-bg, #F8FAFC);
+    border: 1px solid var(--fp-border, rgba(16, 27, 43, 0.12));
+
+    color: #059669;
+}
+
+.ai-stat small {
+    color: var(--fp-muted, #64748B);
+
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.ai-stat b {
+    color: var(--fp-text, #101B2B);
+    font-size: 20px;
+}
+
+/* Dark Statistics */
+
+:root[data-theme="dark"] .ai-stat {
+    background: #101B2B;
+    border-color: rgba(148, 163, 184, 0.14);
+    color: #34D399;
+}
+
+:root[data-theme="dark"] .ai-stat b {
+    color: #F8FAFC;
+}
+
+.ai-neg {
+    color: #DC2626 !important;
+}
+
+/* =========================================================
+   INSIGHT LISTS
+========================================================= */
+
+.ai-list,
+.ai-recs {
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ai-list li,
+.ai-recs li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+
+    font-size: 14.5px;
+    line-height: 1.55;
+
+    color: var(--fp-text, #101B2B);
+}
+
+.ai-list li svg,
+.ai-recs li svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+
+    color: #059669;
+}
+
+:root[data-theme="dark"] .ai-list li,
+:root[data-theme="dark"] .ai-recs li {
+    color: #E2E8F0;
+}
+
+/* =========================================================
+   RECOMMENDATION CARDS
+========================================================= */
+
+.ai-recs li {
+    padding: 12px 14px;
+
+    border-radius: 12px;
+
+    background: var(--fp-bg, #F8FAFC);
+    border: 1px solid var(--fp-border, rgba(16, 27, 43, 0.12));
+}
+
+.ai-recs li div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ai-recs li span {
+    color: var(--fp-muted, #64748B);
+    font-size: 13.5px;
+}
+
+:root[data-theme="dark"] .ai-recs li {
+    background: #101B2B;
+    border-color: rgba(148, 163, 184, 0.14);
+}
+
+:root[data-theme="dark"] .ai-recs li span {
+    color: #94A3B8;
+}
+
+/* =========================================================
+   TIMESTAMP
+========================================================= */
+
+.ai-stamp {
+    margin: 0;
+
+    text-align: right;
+
+    font-size: 12px;
+
+    color: var(--fp-muted, #64748B);
+}
+
+/* =========================================================
+   DISCLAIMER
+========================================================= */
+
+.ai-disclaimer {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+
+    margin: 0;
+    padding: 12px 14px;
+
+    border-radius: 12px;
+
+    font-size: 12.5px;
+    line-height: 1.5;
+
+    color: var(--fp-muted, #64748B);
+
+    background: var(--fp-bg, #F1F5F9);
+    border: 1px solid var(--fp-border, rgba(16, 27, 43, 0.08));
+}
+
+.ai-disclaimer svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+:root[data-theme="dark"] .ai-disclaimer {
+    background: #101B2B;
+    border-color: rgba(148, 163, 184, 0.14);
+    color: #94A3B8;
+}
+
+/* =========================================================
+   LOADING SPINNER
+========================================================= */
+
+.ai-spin {
+    animation: ai-spin 0.8s linear infinite;
+}
+
+@keyframes ai-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 640px) {
+    .ai-controls {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ai-btn {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .ai-page {
+        gap: 14px;
+    }
+
+    .ai-top {
+        align-items: flex-start;
+    }
+
+    .ai-top__icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .ai-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 380px) {
+    .ai-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .ai-btn {
+        grid-column: auto;
+    }
+
+    .ai-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .ai-spin {
+        animation: none;
+    }
+
+    .ai-btn {
+        transition: none;
+    }
+}

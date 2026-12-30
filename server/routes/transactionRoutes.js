@@ -1,0 +1,28 @@
+const express = require("express");
+
+const {
+  createTransaction,
+  getTransactions,
+  getTransactionById,
+  deleteTransaction,
+  updateTransaction,
+} = require("../controllers/transactionController");
+
+const authMiddleware = require("../middleware/authMiddleware");
+
+const router = express.Router();
+
+// Create transaction
+router.post("/", authMiddleware, createTransaction);
+
+// Get all transactions
+router.get("/", authMiddleware, getTransactions);
+
+// Get single transaction
+router.get("/:id", authMiddleware, getTransactionById);
+
+router.put("/:id", authMiddleware, updateTransaction);
+
+router.delete("/:id", authMiddleware, deleteTransaction);
+
+module.exports = router;

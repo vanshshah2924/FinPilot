@@ -1,0 +1,138 @@
+
+/* =========================================================
+   FINPILOT — GLOBAL DESIGN SYSTEM
+   Official Brand Theme
+========================================================= */
+
+:root {
+    /* Brand Colors */
+    --fp-bg: #101B2B;
+    --fp-panel: #172536;
+    --fp-panel-soft: #1D3044;
+
+    --fp-emerald: #10B981;
+    --fp-mint: #34D399;
+
+    --fp-white: #F8FAFC;
+    --fp-muted: #94A3B8;
+
+    /* Status Colors */
+    --fp-green: #34D399;
+    --fp-amber: #FBBF24;
+    --fp-red: #F87171;
+
+    /* Borders */
+    --fp-line: rgba(148, 163, 184, 0.16);
+
+    /* Radius */
+    --fp-radius-card: 16px;
+    --fp-radius-control: 10px;
+
+    /* Shadows */
+    --fp-shadow-card: 0 8px 22px rgba(0, 0, 0, 0.2);
+    --fp-shadow-primary: 0 8px 20px rgba(16, 185, 129, 0.2);
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.fp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: var(--fp-radius-control);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.18s, filter 0.18s, border-color 0.18s;
+}
+
+.fp-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Primary Button */
+.fp-btn-primary {
+    color: #06251C;
+    background: linear-gradient(
+        135deg,
+        var(--fp-emerald),
+        var(--fp-mint)
+    );
+    box-shadow: var(--fp-shadow-primary);
+}
+
+.fp-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+/* Secondary Button */
+.fp-btn-secondary {
+    color: var(--fp-white);
+    background: transparent;
+    border-color: var(--fp-line);
+}
+
+.fp-btn-secondary:hover:not(:disabled) {
+    border-color: var(--fp-emerald);
+    background: rgba(16, 185, 129, 0.08);
+}
+
+/* Danger Button */
+.fp-btn-danger {
+    color: #fff;
+    background: #dc2626;
+}
+
+.fp-btn-danger:hover:not(:disabled) {
+    filter: brightness(1.1);
+}
+
+/* =========================================================
+   FOCUS STATES
+========================================================= */
+
+.fp-focusable:focus-visible,
+.fp-btn:focus-visible {
+    outline: 2px solid var(--fp-mint);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   PANELS / CARDS
+========================================================= */
+
+.fp-panel {
+    background: var(--fp-panel);
+    border: 1px solid var(--fp-line);
+    border-radius: var(--fp-radius-card);
+    box-shadow: var(--fp-shadow-card);
+}
+
+/* =========================================================
+   TEXT UTILITIES
+========================================================= */
+
+.fp-muted {
+    color: var(--fp-muted);
+}
+
+.fp-success {
+    color: var(--fp-green);
+}
+
+.fp-warning {
+    color: var(--fp-amber);
+}
+
+.fp-danger-text {
+    color: var(--fp-red);
+}

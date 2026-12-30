@@ -1,0 +1,1182 @@
+
+/* =========================================================
+   FINPILOT — DEBT MANAGEMENT
+   Midnight Navy + Emerald Green
+   Dashboard Theme Matched
+   Complete CSS
+========================================================= */
+
+
+/* =========================================================
+   1. THEME VARIABLES — MATCH DASHBOARD
+========================================================= */
+
+.debt-page,
+.debt-backdrop {
+    --debt-text: var(--fp-text, #101B2B);
+    --debt-muted: var(--fp-muted, #64748B);
+    --debt-surface: var(--fp-surface, #FFFFFF);
+    --debt-bg: var(--fp-bg, #F8FAFC);
+    --debt-border: var(--fp-border, rgba(16, 27, 43, 0.12));
+
+    --debt-primary: #10B981;
+    --debt-green: #059669;
+    --debt-red: #DC2626;
+    --debt-amber: #D97706;
+
+    color: var(--debt-text);
+}
+
+:root[data-theme="dark"] .debt-page,
+:root[data-theme="dark"] .debt-backdrop {
+    --debt-text: #F8FAFC;
+    --debt-muted: #94A3B8;
+    --debt-surface: #172536;
+    --debt-bg: #101B2B;
+    --debt-border: rgba(148, 163, 184, 0.14);
+
+    --debt-primary: #10B981;
+    --debt-green: #34D399;
+    --debt-red: #F87171;
+    --debt-amber: #FBBF24;
+}
+
+
+/* =========================================================
+   2. BASE LAYOUT
+========================================================= */
+
+.debt-page *,
+.debt-page *::before,
+.debt-page *::after,
+.debt-backdrop *,
+.debt-backdrop *::before,
+.debt-backdrop *::after {
+    box-sizing: border-box;
+}
+
+.debt-page {
+    width: 100%;
+    min-width: 0;
+    padding: 24px;
+    color: var(--debt-text);
+    overflow-x: hidden;
+}
+
+.debt-page h1,
+.debt-page h2,
+.debt-page h3,
+.debt-page h4,
+.debt-page p,
+.debt-page small,
+.debt-page strong,
+.debt-page span,
+.debt-modal h3,
+.debt-modal h4,
+.debt-modal p,
+.debt-modal small {
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+
+/* =========================================================
+   3. HEADER
+========================================================= */
+
+.debt-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.debt-head > div {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.debt-head h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--debt-text);
+}
+
+.debt-head p {
+    margin: 5px 0 0;
+    color: var(--debt-muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.debt-head button {
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   4. SUMMARY CARDS — DASHBOARD MATCH
+========================================================= */
+
+.debt-page .debt-grid {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    margin: 0 0 22px;
+}
+
+.debt-page .debt-grid .debt-stat,
+.debt-page .debt-grid .debt-stat.fp-panel {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 130px;
+    height: 100%;
+    padding: 18px;
+
+    background: var(--debt-surface) !important;
+    color: var(--debt-text) !important;
+
+    border: 1px solid var(--debt-border) !important;
+    border-radius: 16px;
+
+    box-shadow: 0 6px 20px rgba(16, 27, 43, 0.04) !important;
+    overflow: hidden;
+}
+
+:root[data-theme="dark"] .debt-page .debt-grid .debt-stat {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14) !important;
+}
+
+.debt-page .debt-grid .debt-stat small {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    color: var(--debt-muted) !important;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+.debt-page .debt-grid .debt-stat h2 {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+
+    color: var(--debt-text) !important;
+
+    font-size: clamp(1.15rem, 1.5vw, 1.5rem);
+    font-weight: 800;
+    line-height: 1.3;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.debt-page .debt-grid .debt-stat small:last-child {
+    margin-top: 2px;
+    line-height: 1.5;
+    color: var(--debt-muted) !important;
+}
+
+.debt-page .debt-grid .debt-stat h2.fp-danger-text {
+    color: var(--debt-red) !important;
+}
+
+.debt-page .debt-grid .debt-stat h2.fp-success {
+    color: var(--debt-green) !important;
+}
+
+.debt-page .debt-grid .debt-stat h2.fp-warning {
+    color: var(--debt-amber) !important;
+}
+
+
+/* =========================================================
+   5. TOOLBAR AND INPUTS
+========================================================= */
+
+.debt-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.debt-input {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    padding: 10px 12px;
+
+    background: var(--debt-surface);
+    color: var(--debt-text);
+
+    border: 1px solid var(--debt-border);
+    border-radius: var(--fp-radius-control, 10px);
+
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.debt-input::placeholder {
+    color: var(--debt-muted);
+    opacity: 0.8;
+}
+
+.debt-input:focus {
+    outline: none;
+    border-color: var(--debt-primary);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+.debt-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.debt-toolbar .debt-input {
+    flex: 1 1 160px;
+    width: auto;
+    min-width: 140px;
+}
+
+:root[data-theme="dark"] .debt-input,
+:root[data-theme="dark"] .debt-form input,
+:root[data-theme="dark"] .debt-form select,
+:root[data-theme="dark"] .debt-form textarea {
+    color-scheme: dark;
+}
+
+:root:not([data-theme="dark"]) .debt-input,
+:root:not([data-theme="dark"]) .debt-form input,
+:root:not([data-theme="dark"]) .debt-form select,
+:root:not([data-theme="dark"]) .debt-form textarea {
+    color-scheme: light;
+}
+
+
+/* =========================================================
+   6. DEBT LIST AND CARDS — DASHBOARD MATCH
+========================================================= */
+
+.debt-list {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(100%, 300px), 1fr)
+    );
+
+    gap: 16px;
+    width: 100%;
+}
+
+.debt-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+
+    padding: 18px;
+
+    background: var(--debt-surface);
+    color: var(--debt-text);
+
+    border: 1px solid var(--debt-border);
+    border-radius: 16px;
+
+    box-shadow: 0 6px 20px rgba(16, 27, 43, 0.04);
+
+    transition:
+        border-color 0.2s,
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+:root[data-theme="dark"] .debt-card {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+}
+
+.debt-card:hover {
+    border-color: var(--debt-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.08);
+}
+
+.debt-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+
+    gap: 8px;
+    width: 100%;
+}
+
+.debt-row > strong {
+    flex: 1 1 150px;
+    min-width: 0;
+
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--debt-text);
+
+    overflow-wrap: anywhere;
+}
+
+.debt-big {
+    max-width: 100%;
+
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.4;
+
+    color: var(--debt-text);
+    overflow-wrap: anywhere;
+}
+
+.debt-card > small {
+    display: block;
+    max-width: 100%;
+
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--debt-muted);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   7. REPAYMENT PROGRESS
+========================================================= */
+
+.debt-bar {
+    width: 100%;
+    height: 8px;
+    flex-shrink: 0;
+
+    background: rgba(148, 163, 184, 0.20);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.debt-bar > div {
+    height: 100%;
+    max-width: 100%;
+
+    background: linear-gradient(90deg, #10B981, #34D399);
+    border-radius: inherit;
+
+    transition: width 0.3s ease;
+}
+
+
+/* =========================================================
+   8. DEBT STATUS BADGES
+========================================================= */
+
+.debt-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    max-width: 100%;
+
+    padding: 4px 10px;
+
+    border-radius: 99px;
+    border: 1px solid currentColor;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+
+    white-space: normal;
+}
+
+.debt-badge.active {
+    color: var(--debt-primary);
+    background: rgba(16, 185, 129, 0.08);
+}
+
+.debt-badge.settled {
+    color: var(--debt-green);
+    background: rgba(16, 185, 129, 0.10);
+}
+
+.debt-badge.overdue {
+    color: var(--debt-red);
+    background: rgba(248, 113, 113, 0.08);
+}
+
+.debt-badge.due_soon {
+    color: var(--debt-amber);
+    background: rgba(251, 191, 36, 0.09);
+}
+
+.debt-badge.cancelled {
+    color: var(--debt-muted);
+    background: rgba(148, 163, 184, 0.10);
+}
+
+
+/* =========================================================
+   9. DEBT ACTIONS
+========================================================= */
+
+.debt-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    width: 100%;
+    margin-top: 4px;
+}
+
+.debt-actions .fp-btn {
+    max-width: 100%;
+    padding: 8px 12px;
+
+    font-size: 0.82rem;
+    line-height: 1.4;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   10. MODAL BACKDROP
+========================================================= */
+
+.debt-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px;
+    overflow-y: auto;
+
+    background: rgba(2, 8, 20, 0.70);
+
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+
+/* =========================================================
+   11. DEBT MODAL — DASHBOARD MATCH
+========================================================= */
+
+.debt-modal {
+    width: 100%;
+    max-width: 520px;
+    max-height: calc(100vh - 32px);
+
+    min-width: 0;
+    margin: auto;
+    padding: 22px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background: var(--debt-surface);
+    color: var(--debt-text);
+
+    border: 1px solid var(--debt-border);
+    border-radius: 18px;
+
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.30);
+}
+
+.debt-modal h3 {
+    margin: 0 0 16px;
+    color: var(--debt-text);
+    font-size: 1.2rem;
+    line-height: 1.4;
+}
+
+.debt-modal h4 {
+    margin: 18px 0 10px;
+    color: var(--debt-text);
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.debt-modal p {
+    color: var(--debt-muted);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   12. DEBT FORM
+========================================================= */
+
+.debt-form {
+    display: grid;
+    gap: 14px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.debt-form label {
+    display: grid;
+    gap: 6px;
+
+    min-width: 0;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.4;
+
+    color: var(--debt-muted);
+}
+
+.debt-form .two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+    width: 100%;
+}
+
+.debt-form textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+.debt-form input,
+.debt-form select,
+.debt-form textarea {
+    min-width: 0;
+    width: 100%;
+
+    background: var(--debt-surface);
+    color: var(--debt-text);
+
+    border: 1px solid var(--debt-border);
+    border-radius: var(--fp-radius-control, 10px);
+
+    font: inherit;
+}
+
+.debt-form input:focus,
+.debt-form select:focus,
+.debt-form textarea:focus {
+    outline: none;
+    border-color: var(--debt-primary);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+
+/* =========================================================
+   13. ERROR, EMPTY AND LOADING STATES
+========================================================= */
+
+.debt-error {
+    color: var(--debt-red);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.debt-empty,
+.debt-loading {
+    width: 100%;
+    padding: 40px 20px;
+
+    text-align: center;
+    color: var(--debt-muted);
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   14. DEBT PAYMENT HISTORY
+========================================================= */
+
+.debt-history {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 0.85rem;
+    color: var(--debt-text);
+
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.debt-history th,
+.debt-history td {
+    padding: 10px 8px;
+
+    text-align: left;
+    border-bottom: 1px solid var(--debt-border);
+
+    white-space: nowrap;
+    line-height: 1.5;
+}
+
+.debt-history th {
+    color: var(--debt-muted);
+
+    font-size: 0.75rem;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.debt-history td {
+    color: var(--debt-text);
+}
+
+
+/* =========================================================
+   15. FINPILOT TEXT COLOR SUPPORT
+========================================================= */
+
+.debt-page .fp-muted,
+.debt-modal .fp-muted {
+    color: var(--debt-muted);
+}
+
+.debt-page .fp-danger-text,
+.debt-modal .fp-danger-text {
+    color: var(--debt-red);
+}
+
+.debt-page .fp-success,
+.debt-modal .fp-success {
+    color: var(--debt-green);
+}
+
+.debt-page .fp-warning,
+.debt-modal .fp-warning {
+    color: var(--debt-amber);
+}
+
+
+/* =========================================================
+   16. RESPONSIVE — LARGE TABLETS
+========================================================= */
+
+@media (max-width: 1100px) {
+    .debt-page .debt-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+
+
+/* =========================================================
+   17. RESPONSIVE — TABLETS
+========================================================= */
+
+@media (max-width: 900px) {
+    .debt-page .debt-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .debt-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   18. RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+    .debt-page {
+        padding: 14px;
+    }
+
+    .debt-head {
+        align-items: stretch;
+    }
+
+    .debt-head > div {
+        flex-basis: 100%;
+    }
+
+    .debt-head button {
+        width: 100%;
+    }
+
+    .debt-page .debt-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px;
+    }
+
+    .debt-page .debt-grid .debt-stat {
+        min-height: 115px;
+        padding: 14px;
+    }
+
+    .debt-page .debt-grid .debt-stat h2 {
+        font-size: 1.2rem;
+    }
+
+    .debt-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .debt-card {
+        padding: 16px;
+    }
+
+    .debt-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .debt-toolbar .debt-input {
+        width: 100%;
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .debt-form .two {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .debt-modal {
+        padding: 16px;
+    }
+
+    .debt-actions {
+        align-items: stretch;
+    }
+
+    .debt-actions .fp-btn {
+        flex: 1 1 auto;
+    }
+}
+
+
+/* =========================================================
+   19. RESPONSIVE — SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+    .debt-page {
+        padding: 12px;
+    }
+
+    .debt-head h1 {
+        font-size: 1.35rem;
+    }
+
+    .debt-page .debt-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .debt-page .debt-grid .debt-stat h2 {
+        font-size: 1.3rem;
+    }
+
+    .debt-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .debt-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .debt-actions .fp-btn {
+        width: 100%;
+    }
+
+    .debt-modal {
+        padding: 14px;
+    }
+}
+
+
+/* =========================================================
+   20. ACCESSIBILITY — REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .debt-card,
+    .debt-bar > div {
+        transition: none;
+    }
+
+    .debt-card:hover {
+        transform: none;
+    }
+}
+/* =========================================================
+   FINAL FIX — DEBT SUMMARY CARDS
+   Force the same solid panel background as Dashboard
+========================================================= */
+
+.debt-page .debt-grid .debt-stat,
+.debt-page .debt-grid .debt-stat.fp-panel,
+.debt-page .debt-grid .fp-panel.debt-stat {
+    background: var(--fp-surface, #172536) !important;
+    background-color: var(--fp-surface, #172536) !important;
+    background-image: none !important;
+
+    color: var(--fp-text, #F8FAFC) !important;
+
+    border: 1px solid var(--fp-border, rgba(148, 163, 184, 0.14)) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14) !important;
+}
+
+/* Remove any gradient or decorative overlay */
+.debt-page .debt-grid .debt-stat::before,
+.debt-page .debt-grid .debt-stat::after,
+.debt-page .debt-grid .debt-stat.fp-panel::before,
+.debt-page .debt-grid .debt-stat.fp-panel::after {
+    background: none !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+/* Summary card labels */
+.debt-page .debt-grid .debt-stat small {
+    color: var(--fp-muted, #94A3B8) !important;
+}
+
+/* Summary card amounts */
+.debt-page .debt-grid .debt-stat h2 {
+    color: var(--fp-text, #F8FAFC) !important;
+}
+
+/* Keep status colors */
+.debt-page .debt-grid .debt-stat h2.fp-danger-text {
+    color: #F87171 !important;
+}
+
+.debt-page .debt-grid .debt-stat h2.fp-success {
+    color: #34D399 !important;
+}
+
+.debt-page .debt-grid .debt-stat h2.fp-warning {
+    color: #FBBF24 !important;
+}
+
+/* Dark theme — exact Dashboard panel color */
+:root[data-theme="dark"] .debt-page .debt-grid .debt-stat,
+:root[data-theme="dark"] .debt-page .debt-grid .debt-stat.fp-panel {
+    background: #172536 !important;
+    background-color: #172536 !important;
+    background-image: none !important;
+    color: #F8FAFC !important;
+}
+
+
+/* =========================================================
+   FINPILOT — DEBTS & LOANS
+   FINAL CARD + FORM DESIGN SYSTEM
+   ========================================================= */
+
+/* ---------- Debt cards ---------- */
+
+.debt-page .debt-list .debt-card,
+.debt-page .debt-list .debt-card.fp-panel {
+    background: var(--fp-surface, #FFFFFF) !important;
+    background-color: var(--fp-surface, #FFFFFF) !important;
+    background-image: none !important;
+
+    color: var(--fp-text, #101B2B) !important;
+    border: 1px solid var(--fp-border, rgba(16, 27, 43, 0.12)) !important;
+    border-radius: 16px !important;
+
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(16, 27, 43, 0.04) !important;
+}
+
+.debt-page .debt-card::before,
+.debt-page .debt-card::after {
+    background: none !important;
+    background-image: none !important;
+    content: none !important;
+}
+
+:root[data-theme="dark"] .debt-page .debt-card {
+    background: #172536 !important;
+    background-color: #172536 !important;
+    color: #F8FAFC !important;
+    border-color: rgba(148, 163, 184, 0.14) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14) !important;
+}
+
+/* Card title and amount */
+
+.debt-page .debt-card .debt-row strong {
+    color: var(--fp-text, #101B2B);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.debt-page .debt-card .debt-big {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+:root[data-theme="dark"] .debt-page .debt-card .debt-row strong,
+:root[data-theme="dark"] .debt-page .debt-card .debt-big {
+    color: #F8FAFC;
+}
+
+/* ---------- Modal ---------- */
+
+.debt-backdrop .debt-modal,
+.debt-backdrop .debt-modal.fp-panel {
+    width: min(100%, 540px);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+
+    padding: 26px;
+
+    background: var(--fp-surface, #FFFFFF) !important;
+    background-color: var(--fp-surface, #FFFFFF) !important;
+    background-image: none !important;
+
+    color: var(--fp-text, #101B2B) !important;
+
+    border: 1px solid var(--fp-border, rgba(16, 27, 43, 0.12)) !important;
+    border-radius: 18px !important;
+
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22) !important;
+}
+
+:root[data-theme="dark"] .debt-backdrop .debt-modal {
+    background: #172536 !important;
+    background-color: #172536 !important;
+    color: #F8FAFC !important;
+    border-color: rgba(148, 163, 184, 0.14) !important;
+}
+
+.debt-modal h3 {
+    font-size: 21px;
+    font-weight: 750;
+    margin-bottom: 22px;
+    color: var(--fp-text, #101B2B);
+}
+
+:root[data-theme="dark"] .debt-modal h3,
+:root[data-theme="dark"] .debt-modal h4 {
+    color: #F8FAFC;
+}
+
+/* ---------- Form layout ---------- */
+
+.debt-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.debt-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    color: var(--fp-text, #101B2B);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* Two-column fields */
+
+.debt-form .two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* ---------- Form controls ---------- */
+
+.debt-form input.debt-input,
+.debt-form select.debt-input,
+.debt-form textarea.debt-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 11px 13px;
+
+    background: var(--fp-bg, #F8FAFC) !important;
+    background-image: none !important;
+    color: var(--fp-text, #101B2B) !important;
+
+    border: 1px solid var(--fp-border, rgba(16, 27, 43, 0.15)) !important;
+    border-radius: 10px !important;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    box-shadow: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.debt-form textarea.debt-input {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.debt-form input.debt-input:focus,
+.debt-form select.debt-input:focus,
+.debt-form textarea.debt-input:focus {
+    outline: none;
+
+    border-color: #10B981 !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.13) !important;
+}
+
+.debt-form input.debt-input::placeholder,
+.debt-form textarea.debt-input::placeholder {
+    color: var(--fp-muted, #64748B);
+    opacity: 0.8;
+}
+
+/* Dark mode fields */
+
+:root[data-theme="dark"] .debt-form input.debt-input,
+:root[data-theme="dark"] .debt-form select.debt-input,
+:root[data-theme="dark"] .debt-form textarea.debt-input {
+    background: #101B2B !important;
+    color: #F8FAFC !important;
+    border-color: rgba(148, 163, 184, 0.18) !important;
+    color-scheme: dark;
+}
+
+:root[data-theme="dark"] .debt-form label {
+    color: #CBD5E1;
+}
+
+/* ---------- Form buttons ---------- */
+
+.debt-form .debt-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+    padding-top: 16px;
+    border-top: 1px solid var(--fp-border, rgba(16, 27, 43, 0.12));
+}
+
+.debt-form .debt-actions .fp-btn {
+    min-height: 42px;
+    min-width: 100px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 600px) {
+    .debt-backdrop {
+        align-items: flex-start;
+        padding: 12px;
+    }
+
+    .debt-backdrop .debt-modal {
+        width: 100%;
+        max-height: calc(100vh - 24px);
+        padding: 19px;
+        margin: auto 0;
+    }
+
+    .debt-form .two {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .debt-form .debt-actions {
+        flex-direction: column-reverse;
+    }
+
+    .debt-form .debt-actions .fp-btn {
+        width: 100%;
+    }
+}
+/* FIX: Remove white gradient from Debt modal */
+
+.debt-backdrop .debt-modal,
+.debt-backdrop .debt-modal.fp-panel {
+    background: var(--fp-surface, #FFFFFF) !important;
+    background-color: var(--fp-surface, #FFFFFF) !important;
+    background-image: none !important;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* Remove global panel decorative overlays */
+.debt-backdrop .debt-modal::before,
+.debt-backdrop .debt-modal::after,
+.debt-backdrop .debt-modal.fp-panel::before,
+.debt-backdrop .debt-modal.fp-panel::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+/* Ensure form content stays above the panel */
+.debt-modal > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Dark mode */
+:root[data-theme="dark"] .debt-backdrop .debt-modal,
+:root[data-theme="dark"] .debt-backdrop .debt-modal.fp-panel {
+    background: #172536 !important;
+    background-color: #172536 !important;
+    background-image: none !important;
+}

@@ -1,0 +1,753 @@
+
+/* =========================================================
+   FINPILOT — CALCULATORS PAGE
+   Midnight Navy + Emerald Green
+   Scoped classes: cl-*
+   Theme tokens from AppLayout.css
+========================================================= */
+
+.cl-page {
+    --cl-text: var(--fp-text, #101B2B);
+    --cl-muted: var(--fp-muted, #64748B);
+    --cl-line: var(--fp-border, rgba(16, 27, 43, 0.12));
+    --cl-panel: var(--fp-surface, #FFFFFF);
+    --cl-bg: var(--fp-bg, #F8FAFC);
+    --cl-green: #10B981;
+    --cl-green-light: #34D399;
+    --cl-red: #EF4444;
+
+    max-width: 1100px;
+    margin: 0 auto;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    color: var(--cl-text);
+}
+
+:root[data-theme="dark"] .cl-page {
+    --cl-text: #F8FAFC;
+    --cl-muted: #94A3B8;
+    --cl-line: rgba(148, 163, 184, 0.14);
+    --cl-panel: #172536;
+    --cl-bg: #101B2B;
+}
+
+.cl-page *,
+.cl-page *::before,
+.cl-page *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.cl-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.cl-head h1 {
+    margin: 0;
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 800;
+    color: var(--cl-text);
+}
+
+.cl-head p {
+    margin: 2px 0 0;
+    color: var(--cl-muted);
+    font-size: 14px;
+}
+
+.cl-head__icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #10B981, #059669);
+    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.22);
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   CALCULATOR TABS
+========================================================= */
+
+.cl-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    scrollbar-width: thin;
+}
+
+.cl-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    height: 42px;
+    padding: 0 16px;
+
+    border: 1px solid var(--cl-line);
+    border-radius: 12px;
+
+    background: var(--cl-panel);
+    color: var(--cl-muted);
+
+    font: 600 14px "Plus Jakarta Sans", system-ui, sans-serif;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.cl-tab:hover {
+    border-color: var(--cl-green);
+    color: #059669;
+    background: rgba(16, 185, 129, 0.06);
+}
+
+:root[data-theme="dark"] .cl-tab:hover {
+    color: #34D399;
+}
+
+.cl-tab.is-active {
+    color: #FFFFFF;
+    border-color: transparent;
+    background: linear-gradient(135deg, #10B981, #059669);
+    box-shadow: 0 8px 18px rgba(16, 185, 129, 0.22);
+}
+
+.cl-tab:focus-visible,
+.cl-btn:focus-visible,
+.cl-link:focus-visible {
+    outline: 3px solid rgba(16, 185, 129, 0.45);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   CARDS AND GRID
+========================================================= */
+
+.cl-card {
+    background: var(--cl-panel);
+    border: 1px solid var(--cl-line);
+    border-radius: 20px;
+    padding: clamp(16px, 2.5vw, 28px);
+    box-shadow: 0 10px 30px rgba(16, 27, 43, 0.05);
+}
+
+:root[data-theme="dark"] .cl-card {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+}
+
+.cl-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 380px) 1fr;
+    gap: clamp(20px, 3vw, 36px);
+    align-items: start;
+}
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.cl-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cl-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cl-text);
+}
+
+.cl-input {
+    display: flex;
+    align-items: center;
+    height: 46px;
+
+    border: 1.5px solid var(--cl-line);
+    border-radius: 12px;
+
+    background: var(--cl-bg);
+    overflow: hidden;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cl-input:focus-within {
+    border-color: var(--cl-green);
+    background: var(--cl-panel);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+}
+
+.cl-input.has-error {
+    border-color: var(--cl-red);
+}
+
+.cl-input input,
+.cl-input select,
+.cl-field > input,
+.cl-field > select {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 14px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    font: 600 15px "Plus Jakarta Sans", system-ui, sans-serif;
+    color: var(--cl-text);
+}
+
+.cl-input select option,
+.cl-field select option {
+    background: var(--cl-panel);
+    color: var(--cl-text);
+}
+
+:root[data-theme="dark"] .cl-input select,
+:root[data-theme="dark"] .cl-field select {
+    color-scheme: dark;
+}
+
+.cl-input__affix {
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cl-muted);
+    white-space: nowrap;
+}
+
+.cl-hint {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: var(--cl-muted);
+}
+
+.cl-error {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cl-red);
+}
+
+.cl-split {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+/* =========================================================
+   BUTTONS AND LINKS
+========================================================= */
+
+.cl-btn {
+    height: 48px;
+    border: none;
+    border-radius: 12px;
+    color: #FFFFFF;
+
+    font: 700 15px "Plus Jakarta Sans", system-ui, sans-serif;
+    cursor: pointer;
+
+    background: linear-gradient(135deg, #10B981, #059669);
+    box-shadow: 0 10px 22px rgba(16, 185, 129, 0.20);
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cl-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(16, 185, 129, 0.28);
+}
+
+.cl-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.cl-btn--ghost {
+    color: #059669;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    box-shadow: none;
+}
+
+:root[data-theme="dark"] .cl-btn--ghost {
+    color: #34D399;
+}
+
+.cl-btn--ghost:hover {
+    background: rgba(16, 185, 129, 0.14);
+    box-shadow: none;
+}
+
+.cl-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+
+    border: none;
+    background: none;
+    color: #059669;
+
+    font: 600 13px "Plus Jakarta Sans", system-ui, sans-serif;
+    text-align: left;
+    cursor: pointer;
+}
+
+:root[data-theme="dark"] .cl-link {
+    color: #34D399;
+}
+
+.cl-link:hover {
+    text-decoration: underline;
+}
+
+.cl-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--cl-muted);
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.cl-icon:hover {
+    background: rgba(239, 68, 68, 0.10);
+    color: #DC2626;
+}
+
+/* =========================================================
+   OUTPUT AND RESULTS
+========================================================= */
+
+.cl-output {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.cl-empty {
+    padding: 40px 20px;
+    border: 2px dashed var(--cl-line);
+    border-radius: 16px;
+    text-align: center;
+    color: var(--cl-muted);
+    font-weight: 600;
+}
+
+.cl-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+.cl-result {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+
+    border: 1px solid var(--cl-line);
+    border-radius: 16px;
+
+    background: var(--cl-bg);
+    color: var(--cl-text);
+}
+
+.cl-result span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cl-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.cl-result strong {
+    font-size: clamp(20px, 2.4vw, 26px);
+    font-weight: 800;
+    color: var(--cl-text);
+    word-break: break-word;
+}
+
+.cl-result small {
+    color: var(--cl-muted);
+}
+
+.cl-result--primary {
+    color: #FFFFFF;
+    border-color: transparent;
+    background: linear-gradient(135deg, #101B2B, #172536);
+}
+
+.cl-result--primary strong {
+    color: #FFFFFF;
+}
+
+.cl-result--primary span,
+.cl-result--primary small {
+    color: #6EE7B7;
+}
+
+.cl-result--success strong {
+    color: #059669;
+}
+
+:root[data-theme="dark"] .cl-result--success strong {
+    color: #34D399;
+}
+
+.cl-result--danger strong {
+    color: #DC2626;
+}
+
+:root[data-theme="dark"] .cl-result--danger strong {
+    color: #F87171;
+}
+
+/* =========================================================
+   CHARTS
+========================================================= */
+
+.cl-chart {
+    padding: 16px;
+    border: 1px solid var(--cl-line);
+    border-radius: 16px;
+    background: var(--cl-panel);
+}
+
+.cl-chart h4 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--cl-text);
+}
+
+.cl-caption {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 13px;
+    color: var(--cl-muted);
+}
+
+/* =========================================================
+   NOTICES
+========================================================= */
+
+.cl-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cl-note--error {
+    color: #B91C1C;
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+}
+
+.cl-note--success {
+    color: #047857;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+}
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.cl-progress {
+    height: 12px;
+    border-radius: 99px;
+    background: rgba(148, 163, 184, 0.20);
+    overflow: hidden;
+}
+
+.cl-progress div {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #10B981, #34D399);
+    transition: width 0.4s;
+}
+
+/* =========================================================
+   COMPARISON
+========================================================= */
+
+.cl-compare {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+}
+
+.cl-compare li {
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cl-compare .ok {
+    color: #047857;
+    background: #ECFDF5;
+}
+
+.cl-compare .bad {
+    color: #B91C1C;
+    background: #FEF2F2;
+}
+
+/* =========================================================
+   NET WORTH
+========================================================= */
+
+.cl-nw-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cl-nw-list h4 {
+    margin: 0;
+    font-size: 14px;
+    color: var(--cl-text);
+}
+
+.cl-nw-row {
+    display: grid;
+    grid-template-columns: 1fr 120px 34px;
+    gap: 8px;
+}
+
+.cl-nw-row input {
+    height: 42px;
+    min-width: 0;
+    padding: 0 12px;
+
+    border: 1.5px solid var(--cl-line);
+    border-radius: 10px;
+
+    background: var(--cl-bg);
+    color: var(--cl-text);
+
+    font: 600 14px "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.cl-nw-row input:focus {
+    outline: none;
+    border-color: var(--cl-green);
+    background: var(--cl-panel);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.10);
+}
+
+/* =========================================================
+   HEALTH SCORE
+========================================================= */
+
+.cl-skeleton {
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--cl-muted);
+    font-weight: 600;
+    animation: cl-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes cl-pulse {
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.cl-health {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.cl-health__top {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.cl-health__top h3 {
+    margin: 0 0 4px;
+    font-size: 24px;
+    color: var(--cl-text);
+}
+
+.cl-gauge {
+    width: 170px;
+    height: 170px;
+    flex-shrink: 0;
+}
+
+.cl-gauge__num {
+    font: 800 44px "Plus Jakarta Sans", system-ui, sans-serif;
+    fill: #101B2B;
+}
+
+:root[data-theme="dark"] .cl-gauge__num {
+    fill: #F8FAFC;
+}
+
+.cl-gauge__sub {
+    font: 600 12px "Plus Jakarta Sans", system-ui, sans-serif;
+    fill: #64748B;
+}
+
+:root[data-theme="dark"] .cl-gauge__sub {
+    fill: #94A3B8;
+}
+
+/* Health Metrics */
+
+.cl-metrics {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+}
+
+.cl-metrics li {
+    padding: 14px 16px;
+    border: 1px solid var(--cl-line);
+    border-radius: 14px;
+    background: var(--cl-panel);
+}
+
+.cl-metrics li.is-missing {
+    background: var(--cl-bg);
+}
+
+.cl-metrics__head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    gap: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cl-text);
+}
+
+.cl-bar {
+    height: 8px;
+    margin-bottom: 8px;
+    border-radius: 99px;
+    background: rgba(148, 163, 184, 0.20);
+    overflow: hidden;
+}
+
+.cl-bar div {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #10B981, #34D399);
+}
+
+.cl-metrics small {
+    color: var(--cl-muted);
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+/* Health Tips */
+
+.cl-tips {
+    padding: 16px 18px;
+    border-radius: 14px;
+
+    background: rgba(16, 185, 129, 0.07);
+    border: 1px solid rgba(16, 185, 129, 0.22);
+
+    color: var(--cl-text);
+}
+
+.cl-tips h4 {
+    margin: 0 0 8px;
+    color: var(--cl-text);
+}
+
+.cl-tips ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--cl-text);
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 860px) {
+    .cl-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .cl-split {
+        grid-template-columns: 1fr;
+    }
+
+    .cl-nw-row {
+        grid-template-columns: 1fr 100px 34px;
+    }
+
+    .cl-health__top {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .cl-results {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cl-btn,
+    .cl-tab,
+    .cl-input,
+    .cl-skeleton {
+        transition: none;
+        animation: none;
+    }
+}

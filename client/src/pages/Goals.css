@@ -1,0 +1,1089 @@
+
+/* =========================================================
+   FINPILOT — GOALS MANAGEMENT
+   Midnight Navy + Emerald Green
+========================================================= */
+
+/* Theme variables */
+.gl-page,
+.gl-overlay,
+.gl-notice {
+    --panel: var(--fp-surface, #FFFFFF);
+    --page-bg: var(--fp-bg, #F8FAFC);
+    --line: var(--fp-border, rgba(16, 27, 43, 0.12));
+    --primary: var(--fp-primary, #10B981);
+    --primary-dark: #059669;
+    --mint: #34D399;
+    --white: var(--fp-text, #101B2B);
+    --slate: var(--fp-muted, #64748B);
+    --red: #DC2626;
+    --green: #059669;
+    --amber: #D97706;
+    color: var(--white);
+}
+
+:root[data-theme="dark"] .gl-page,
+:root[data-theme="dark"] .gl-overlay,
+:root[data-theme="dark"] .gl-notice {
+    --panel: #172536;
+    --page-bg: #101B2B;
+    --line: rgba(148, 163, 184, 0.14);
+    --primary: #34D399;
+    --primary-dark: #10B981;
+    --mint: #6EE7B7;
+    --white: #F8FAFC;
+    --slate: #94A3B8;
+    --red: #F87171;
+    --green: #34D399;
+    --amber: #FBBF24;
+}
+
+/* =========================================================
+   PAGE BASE
+========================================================= */
+
+.gl-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 1400px;
+}
+
+.gl-page *,
+.gl-page *::before,
+.gl-page *::after,
+.gl-overlay *,
+.gl-overlay *::before,
+.gl-overlay *::after {
+    box-sizing: border-box;
+}
+
+.gl-page h2,
+.gl-page h3,
+.gl-page p,
+.gl-page span,
+.gl-page strong,
+.gl-modal h3,
+.gl-modal p,
+.gl-modal strong,
+.gl-modal span {
+    color: inherit;
+    margin: 0;
+}
+
+.gl-muted {
+    color: var(--slate) !important;
+    font-size: 0.85rem;
+}
+
+.neg {
+    color: var(--red) !important;
+}
+
+.pos {
+    color: var(--green) !important;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.gl-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.gl-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 4px !important;
+}
+
+.gl-section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 12px !important;
+}
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.gl-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(16, 27, 43, 0.04);
+}
+
+:root[data-theme="dark"] .gl-card {
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.gl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 18px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+
+    transition:
+        transform 0.15s,
+        filter 0.15s,
+        border-color 0.15s,
+        box-shadow 0.15s;
+}
+
+.gl-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.gl-btn.primary {
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: #FFFFFF;
+    box-shadow: 0 5px 14px rgba(16, 185, 129, 0.18);
+}
+
+.gl-btn.primary:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 7px 18px rgba(16, 185, 129, 0.25);
+}
+
+.gl-btn.ghost {
+    background: transparent;
+    border-color: var(--line);
+    color: var(--white);
+}
+
+.gl-btn.ghost:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: rgba(16, 185, 129, 0.06);
+}
+
+.gl-btn.ghost.danger-text {
+    color: var(--red);
+}
+
+.gl-btn.ghost.danger-text:hover:not(:disabled) {
+    border-color: var(--red);
+    background: rgba(220, 38, 38, 0.06);
+}
+
+.gl-btn.danger {
+    background: #DC2626;
+    color: #FFFFFF;
+}
+
+.gl-btn.danger:hover:not(:disabled) {
+    filter: brightness(1.1);
+}
+
+.gl-icon-btn {
+    display: inline-grid;
+    place-items: center;
+
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--slate);
+
+    cursor: pointer;
+}
+
+.gl-icon-btn:hover {
+    background: rgba(16, 185, 129, 0.10);
+    color: var(--primary);
+}
+
+.gl-icon-btn.danger:hover {
+    background: rgba(220, 38, 38, 0.10);
+    color: var(--red);
+}
+
+.gl-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+
+    padding: 6px 4px;
+
+    background: none;
+    border: 0;
+
+    color: var(--primary-dark);
+    font: inherit;
+    font-size: 0.9rem;
+
+    cursor: pointer;
+}
+
+.gl-back:hover {
+    text-decoration: underline;
+}
+
+/* =========================================================
+   FOCUS ACCESSIBILITY
+========================================================= */
+
+.gl-page button:focus-visible,
+.gl-page a:focus-visible,
+.gl-page input:focus-visible,
+.gl-page select:focus-visible,
+.gl-modal button:focus-visible,
+.gl-modal input:focus-visible,
+.gl-modal select:focus-visible,
+.gl-modal textarea:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   NOTICES AND ERRORS
+========================================================= */
+
+.gl-notice {
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+
+    color: #047857;
+    background: rgba(16, 185, 129, 0.10);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+:root[data-theme="dark"] .gl-notice {
+    color: #34D399;
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(52, 211, 153, 0.25);
+}
+
+.gl-notice.floating {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 120;
+
+    background: #ECFDF5;
+    color: #047857;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+:root[data-theme="dark"] .gl-notice.floating {
+    background: #12352F;
+    color: #6EE7B7;
+}
+
+.gl-error {
+    color: var(--red) !important;
+    font-size: 0.85rem;
+}
+
+.gl-load-error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-color: rgba(220, 38, 38, 0.30);
+}
+
+.gl-load-error p {
+    color: var(--red);
+}
+
+.gl-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    padding: 44px 20px;
+}
+
+.gl-empty h3 {
+    font-size: 1.1rem;
+}
+
+.gl-empty .gl-btn {
+    margin-top: 8px;
+}
+
+.gl-empty-icon {
+    color: var(--primary);
+}
+
+/* =========================================================
+   SUMMARY
+========================================================= */
+
+.gl-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.gl-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.gl-stat strong {
+    font-size: 1.6rem;
+    font-weight: 800;
+    word-break: break-word;
+}
+
+.gl-stat strong.gl-small {
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.gl-overview {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.gl-overview .gl-section-title {
+    margin-bottom: 0 !important;
+}
+
+/* =========================================================
+   PROGRESS BARS
+========================================================= */
+
+.gl-bar {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.16);
+    overflow: hidden;
+}
+
+.gl-bar.big {
+    height: 14px;
+}
+
+.gl-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+
+.gl-bar-fill.on_track {
+    background: linear-gradient(90deg, #10B981, #34D399);
+}
+
+.gl-bar-fill.needs_attention {
+    background: #F59E0B;
+}
+
+.gl-bar-fill.overdue {
+    background: var(--red);
+}
+
+.gl-bar-fill.completed {
+    background: #059669;
+}
+
+:root[data-theme="dark"] .gl-bar-fill.completed {
+    background: #34D399;
+}
+
+.gl-bar-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+/* =========================================================
+   STATUS PILLS
+========================================================= */
+
+.gl-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.gl-pill.on_track {
+    background: rgba(16, 185, 129, 0.12);
+    color: #047857 !important;
+}
+
+.gl-pill.needs_attention {
+    background: rgba(217, 119, 6, 0.12);
+    color: #B45309 !important;
+}
+
+.gl-pill.overdue {
+    background: rgba(220, 38, 38, 0.12);
+    color: #B91C1C !important;
+}
+
+.gl-pill.completed {
+    background: rgba(16, 185, 129, 0.12);
+    color: #047857 !important;
+}
+
+:root[data-theme="dark"] .gl-pill.on_track,
+:root[data-theme="dark"] .gl-pill.completed {
+    color: #34D399 !important;
+}
+
+:root[data-theme="dark"] .gl-pill.needs_attention {
+    color: #FBBF24 !important;
+}
+
+:root[data-theme="dark"] .gl-pill.overdue {
+    color: #F87171 !important;
+}
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.gl-toolbar {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.gl-search {
+    position: relative;
+    flex: 1 1 240px;
+    min-width: 0;
+}
+
+.gl-search svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--slate);
+}
+
+.gl-select {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.gl-toolbar input,
+.gl-toolbar select,
+.gl-modal input:not([type="checkbox"]),
+.gl-modal select,
+.gl-modal textarea {
+    width: 100%;
+    padding: 10px 12px;
+
+    border-radius: 10px;
+    border: 1px solid var(--line);
+
+    background: var(--page-bg);
+    color: var(--white);
+
+    font: inherit;
+    font-size: 0.92rem;
+
+    box-sizing: border-box;
+}
+
+:root[data-theme="dark"] .gl-toolbar input,
+:root[data-theme="dark"] .gl-toolbar select,
+:root[data-theme="dark"] .gl-modal input:not([type="checkbox"]),
+:root[data-theme="dark"] .gl-modal select,
+:root[data-theme="dark"] .gl-modal textarea {
+    color-scheme: dark;
+}
+
+.gl-toolbar .gl-search input {
+    padding-left: 36px;
+}
+
+.gl-toolbar select option,
+.gl-modal select option {
+    background: var(--panel);
+    color: var(--white);
+}
+
+.gl-modal textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+.gl-modal input::placeholder,
+.gl-modal textarea::placeholder,
+.gl-toolbar input::placeholder {
+    color: var(--slate);
+    opacity: 0.8;
+}
+
+/* =========================================================
+   GOAL CARDS
+========================================================= */
+
+.gl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+}
+
+.gl-item {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    padding: 18px;
+    min-width: 0;
+
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+
+    box-shadow: 0 6px 20px rgba(16, 27, 43, 0.04);
+
+    transition:
+        border-color 0.2s,
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+:root[data-theme="dark"] .gl-item {
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+}
+
+.gl-item:hover {
+    border-color: rgba(16, 185, 129, 0.45);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.08);
+}
+
+.gl-item-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.gl-item-title {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    margin-left: 4px;
+}
+
+.gl-item-title h3 {
+    font-size: 1.02rem;
+    font-weight: 700;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gl-item-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.gl-circle {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+    border: 1.5px solid;
+}
+
+.gl-desc {
+    color: var(--slate) !important;
+    font-size: 0.85rem;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.gl-figures {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.gl-figures div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.gl-figures strong {
+    font-size: 0.95rem;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+.gl-item-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.gl-item-actions .gl-btn {
+    flex: 1;
+    padding: 9px 12px;
+}
+
+/* =========================================================
+   DETAIL VIEW
+========================================================= */
+
+.gl-detail-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.gl-detail-title {
+    flex: 1;
+    min-width: 180px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.gl-detail-title .gl-title {
+    margin-bottom: 0 !important;
+    word-break: break-word;
+}
+
+.gl-detail-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.gl-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gl-hero-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.gl-hero-amount {
+    font-size: 1.6rem;
+    font-weight: 800;
+    word-break: break-word;
+}
+
+.gl-hero-amount .gl-muted {
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.gl-hero-pct {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary) !important;
+}
+
+.gl-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.gl-info-grid.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gl-desc-full {
+    margin-top: 6px !important;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.gl-chart {
+    width: 100%;
+    height: 260px;
+}
+
+/* =========================================================
+   HISTORY
+========================================================= */
+
+.gl-history {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.gl-history li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.gl-history li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.gl-history li div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.gl-history li div strong {
+    font-size: 0.92rem;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.gl-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    display: grid;
+    place-items: center;
+
+    padding: 16px;
+
+    background: rgba(2, 8, 20, 0.65);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+
+.gl-modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: 92vh;
+    overflow-y: auto;
+
+    padding: 22px;
+
+    background: var(--panel);
+    color: var(--white);
+
+    border: 1px solid var(--line);
+    border-radius: 18px;
+
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.gl-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.gl-modal-head h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+.gl-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.gl-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.gl-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.gl-hint {
+    color: var(--slate) !important;
+    font-size: 0.78rem;
+}
+
+.gl-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.gl-money-input {
+    position: relative;
+}
+
+.gl-money-input span {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--slate) !important;
+}
+
+.gl-modal .gl-money-input input {
+    padding-left: 28px;
+}
+
+.gl-preview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    padding: 14px;
+    border-radius: 12px;
+
+    background: var(--page-bg);
+    border: 1px solid var(--line);
+}
+
+.gl-preview div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.gl-preview strong {
+    font-size: 1.15rem;
+    font-weight: 800;
+    word-break: break-word;
+}
+
+/* =========================================================
+   ICON AND COLOR PICKERS
+========================================================= */
+
+.gl-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    gap: 8px;
+}
+
+.gl-modal .gl-icon-opt {
+    display: grid;
+    place-items: center;
+
+    height: 44px;
+    padding: 0;
+
+    border-radius: 10px;
+    border: 1px solid var(--line);
+
+    background: var(--page-bg);
+    color: var(--slate);
+
+    cursor: pointer;
+}
+
+.gl-modal .gl-icon-opt:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.gl-modal .gl-icon-opt.selected {
+    color: var(--primary);
+    border-color: var(--primary);
+    background: rgba(16, 185, 129, 0.10);
+}
+
+.gl-swatches {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.gl-modal .gl-swatch {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+
+    border-radius: 50%;
+    border: 2px solid transparent;
+
+    cursor: pointer;
+}
+
+.gl-modal .gl-swatch.selected {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--panel) inset;
+}
+
+.gl-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.gl-form .gl-actions {
+    margin-top: 6px;
+}
+
+.gl-confirm {
+    font-size: 1rem;
+    margin-bottom: 8px !important;
+    word-break: break-word;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+    .gl-summary,
+    .gl-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .gl-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 640px) {
+    .gl-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .gl-header .gl-btn {
+        width: 100%;
+    }
+
+    .gl-title {
+        font-size: 1.25rem;
+    }
+
+    .gl-summary,
+    .gl-info-grid {
+        gap: 12px;
+    }
+
+    .gl-stat {
+        padding: 16px;
+    }
+
+    .gl-stat strong {
+        font-size: 1.2rem;
+    }
+
+    .gl-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gl-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .gl-select {
+        width: 100%;
+    }
+
+    .gl-two {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gl-detail-actions {
+        width: 100%;
+    }
+
+    .gl-detail-actions .gl-btn {
+        flex: 1;
+    }
+
+    .gl-hero-amount {
+        font-size: 1.25rem;
+    }
+
+    .gl-chart {
+        height: 220px;
+    }
+
+    .gl-actions .gl-btn {
+        flex: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gl-page *,
+    .gl-overlay * {
+        transition: none !important;
+        animation: none !important;
+    }
+}

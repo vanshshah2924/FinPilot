@@ -1,0 +1,917 @@
+
+/* =========================================================
+   FINPILOT — CATEGORIES PAGE
+   Midnight Navy + Emerald Green
+   Scoped classes: cat-*
+   ========================================================= */
+
+.cat-page,
+.cat-overlay {
+    --panel: var(--fp-surface, #FFFFFF);
+    --line: var(--fp-border, rgba(16, 27, 43, 0.12));
+    --green: #10B981;
+    --green-light: #34D399;
+    --white: var(--fp-text, #101B2B);
+    --slate: var(--fp-muted, #64748B);
+    --red: #EF4444;
+    --page-bg: var(--fp-bg, #F8FAFC);
+
+    color: var(--white);
+}
+
+:root[data-theme="dark"] .cat-page,
+:root[data-theme="dark"] .cat-overlay {
+    --panel: #172536;
+    --line: rgba(148, 163, 184, 0.14);
+    --white: #F8FAFC;
+    --slate: #94A3B8;
+    --page-bg: #101B2B;
+}
+
+.cat-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 1400px;
+}
+
+.cat-page *,
+.cat-overlay *,
+.cat-modal * {
+    box-sizing: border-box;
+}
+
+.cat-page h2,
+.cat-page h3,
+.cat-page p,
+.cat-page span,
+.cat-page strong,
+.cat-modal h3,
+.cat-modal p,
+.cat-modal strong,
+.cat-modal span {
+    color: inherit;
+    margin: 0;
+}
+
+.cat-muted {
+    color: var(--slate) !important;
+    font-size: 0.85rem;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.cat-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.cat-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 4px !important;
+    color: var(--white);
+}
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+.cat-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(16, 27, 43, 0.04);
+}
+
+:root[data-theme="dark"] .cat-card {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.cat-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition: filter 0.15s, border-color 0.15s,
+        background 0.15s, transform 0.15s;
+}
+
+.cat-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.cat-btn.primary {
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.18);
+}
+
+.cat-btn.primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.cat-btn.ghost {
+    background: transparent;
+    border-color: var(--line);
+    color: var(--white);
+}
+
+.cat-btn.ghost:hover:not(:disabled) {
+    border-color: var(--green);
+    color: var(--green);
+    background: rgba(16, 185, 129, 0.06);
+}
+
+.cat-btn.danger {
+    background: #DC2626;
+    color: #FFFFFF;
+}
+
+.cat-btn.danger:hover:not(:disabled) {
+    filter: brightness(1.1);
+}
+
+/* Icon buttons */
+
+.cat-icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--slate);
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.cat-icon-btn:hover {
+    background: rgba(16, 185, 129, 0.10);
+    color: var(--green);
+}
+
+/* Focus accessibility */
+
+.cat-page button:focus-visible,
+.cat-page input:focus-visible,
+.cat-modal button:focus-visible,
+.cat-modal input:focus-visible,
+.cat-modal select:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   NOTICES AND ERRORS
+   ========================================================= */
+
+.cat-notice {
+    padding: 12px 16px;
+    border-radius: 10px;
+
+    font-size: 0.9rem;
+    color: #047857;
+
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+}
+
+:root[data-theme="dark"] .cat-notice {
+    color: #6EE7B7;
+    background: rgba(16, 185, 129, 0.10);
+    border-color: rgba(52, 211, 153, 0.25);
+}
+
+.cat-error {
+    color: var(--red) !important;
+    font-size: 0.85rem;
+}
+
+.cat-load-error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-color: rgba(248, 113, 113, 0.35);
+}
+
+.cat-load-error p {
+    color: var(--red);
+}
+
+.cat-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    padding: 44px 20px;
+}
+
+.cat-empty h3 {
+    font-size: 1.1rem;
+}
+
+.cat-empty .cat-btn {
+    margin-top: 8px;
+}
+
+.cat-empty-emoji {
+    font-size: 2.4rem;
+}
+
+/* =========================================================
+   TOOLBAR AND SEARCH
+   ========================================================= */
+
+.cat-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.cat-search {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+}
+
+.cat-search svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--slate);
+}
+
+.cat-page input,
+.cat-modal input,
+.cat-modal select {
+    width: 100%;
+    padding: 10px 12px;
+
+    border-radius: 10px;
+    border: 1px solid var(--line);
+
+    background: var(--page-bg);
+    color: var(--white);
+
+    font: inherit;
+    font-size: 0.92rem;
+
+    box-sizing: border-box;
+}
+
+:root[data-theme="dark"] .cat-page input,
+:root[data-theme="dark"] .cat-modal input,
+:root[data-theme="dark"] .cat-modal select {
+    color-scheme: dark;
+}
+
+.cat-search input {
+    padding-left: 40px;
+}
+
+.cat-page input::placeholder,
+.cat-modal input::placeholder {
+    color: var(--slate);
+    opacity: 0.75;
+}
+
+.cat-modal select option {
+    background: var(--panel);
+    color: var(--white);
+}
+
+.cat-modal select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   CATEGORY TABS
+   ========================================================= */
+
+.cat-tabs {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+
+    border-radius: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+}
+
+.cat-tabs button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 8px 14px;
+
+    border: 0;
+    border-radius: 9px;
+
+    background: transparent;
+    color: var(--slate);
+
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cat-tabs button span {
+    color: inherit;
+    opacity: 0.7;
+    font-size: 0.78rem;
+}
+
+.cat-tabs button:hover {
+    color: var(--green);
+}
+
+.cat-tabs button.active {
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: #FFFFFF;
+}
+
+/* =========================================================
+   CATEGORY SECTIONS
+   ========================================================= */
+
+.cat-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cat-section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cat-section-head h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--white);
+}
+
+.cat-count {
+    min-width: 24px;
+    padding: 2px 8px;
+
+    border-radius: 999px;
+    text-align: center;
+
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--green) !important;
+
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.cat-empty-line {
+    color: var(--slate) !important;
+    font-size: 0.9rem;
+    padding: 4px 0;
+}
+
+/* =========================================================
+   CATEGORY GRID AND ITEMS
+   ========================================================= */
+
+.cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 12px;
+}
+
+.cat-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 14px 14px 14px 16px;
+    min-width: 0;
+
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+
+    box-shadow: 0 6px 18px rgba(16, 27, 43, 0.04);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+:root[data-theme="dark"] .cat-item {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+}
+
+.cat-item:hover {
+    border-color: rgba(16, 185, 129, 0.45);
+    box-shadow: 0 8px 22px rgba(16, 185, 129, 0.06);
+}
+
+.cat-item-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.cat-item-name {
+    font-weight: 600;
+    font-size: 0.98rem;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: var(--white);
+}
+
+.cat-circle {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 46px;
+    height: 46px;
+
+    border-radius: 50%;
+    border: 1.5px solid;
+
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.cat-circle.large {
+    width: 56px;
+    height: 56px;
+    font-size: 1.6rem;
+}
+
+/* =========================================================
+   DROPDOWN MENU
+   ========================================================= */
+
+.cat-menu {
+    position: relative;
+    display: inline-block;
+}
+
+.cat-menu-list {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    z-index: 20;
+
+    min-width: 140px;
+    padding: 6px;
+
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+
+    box-shadow: 0 12px 32px rgba(16, 27, 43, 0.16);
+}
+
+:root[data-theme="dark"] .cat-menu-list {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.cat-menu-list button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 8px 10px;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--white);
+
+    font: inherit;
+    font-size: 0.88rem;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.cat-menu-list button:hover {
+    background: rgba(16, 185, 129, 0.10);
+    color: var(--green);
+}
+
+.cat-menu-list button.danger {
+    color: var(--red);
+}
+
+.cat-menu-list button.danger:hover {
+    background: rgba(248, 113, 113, 0.10);
+}
+
+/* =========================================================
+   MODAL OVERLAY
+   ========================================================= */
+
+.cat-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    display: grid;
+    place-items: center;
+
+    padding: 16px;
+    background: rgba(2, 8, 18, 0.65);
+}
+
+.cat-modal {
+    width: 100%;
+    max-width: 460px;
+    max-height: 92vh;
+    overflow-y: auto;
+
+    padding: 22px;
+
+    background: var(--panel);
+    color: var(--white);
+
+    border: 1px solid var(--line);
+    border-radius: 18px;
+
+    box-shadow: 0 24px 60px rgba(16, 27, 43, 0.22);
+}
+
+:root[data-theme="dark"] .cat-modal {
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.cat-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.cat-modal-head h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+/* =========================================================
+   CATEGORY FORM
+   ========================================================= */
+
+.cat-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.cat-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cat-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--white);
+}
+
+.cat-hint {
+    color: var(--slate) !important;
+    font-size: 0.78rem;
+}
+
+.cat-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 4px;
+}
+
+.cat-preview-name {
+    font-weight: 700;
+    font-size: 1.05rem;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   ICON PICKER
+   ========================================================= */
+
+.cat-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+}
+
+.cat-icon-grid button {
+    aspect-ratio: 1;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--line);
+    border-radius: 10px;
+
+    background: var(--page-bg);
+    color: var(--white);
+
+    font-size: 1.15rem;
+    cursor: pointer;
+    padding: 0;
+
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.cat-icon-grid button:hover {
+    border-color: var(--green);
+}
+
+.cat-icon-grid button.active {
+    border-color: var(--green);
+    background: rgba(16, 185, 129, 0.14);
+}
+
+/* =========================================================
+   COLOR PICKER
+   ========================================================= */
+
+.cat-colors {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cat-colors > button {
+    width: 28px;
+    height: 28px;
+
+    border-radius: 50%;
+    border: 2px solid transparent;
+
+    cursor: pointer;
+    padding: 0;
+}
+
+.cat-colors > button.active {
+    border-color: var(--green);
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
+}
+
+.cat-color-input {
+    width: 34px !important;
+    height: 34px;
+    padding: 2px !important;
+
+    border-radius: 50% !important;
+    cursor: pointer;
+}
+
+/* =========================================================
+   MODAL ACTIONS
+   ========================================================= */
+
+.cat-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.cat-confirm {
+    font-size: 1rem;
+    margin-bottom: 8px !important;
+    word-break: break-word;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .cat-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 640px) {
+    .cat-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cat-header .cat-btn {
+        width: 100%;
+    }
+
+    .cat-title {
+        font-size: 1.25rem;
+    }
+
+    .cat-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cat-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cat-tabs button {
+        justify-content: center;
+        padding: 8px 6px;
+    }
+
+    .cat-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cat-icon-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .cat-actions .cat-btn {
+        flex: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cat-page *,
+    .cat-overlay * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+
+/* =====================================================
+   FINPILOT CATEGORY ICON FIX V1
+===================================================== */
+
+.cat-page .cat-circle,
+.cat-overlay .cat-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    overflow: hidden;
+}
+
+.cat-overlay .cat-circle.large {
+    flex-basis: 56px;
+    width: 56px;
+    height: 56px;
+}
+
+.cat-page .fp-category-icon,
+.cat-overlay .fp-category-icon {
+    display: block;
+    flex-shrink: 0;
+    max-width: 100%;
+    color: inherit;
+}
+
+.cat-page .fp-category-emoji,
+.cat-overlay .fp-category-emoji {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.cat-page .cat-grid {
+    gap: 16px;
+    grid-template-columns:
+        repeat(auto-fill, minmax(290px, 1fr));
+}
+
+.cat-page .cat-item {
+    min-height: 96px;
+    padding: 18px 16px;
+    gap: 14px;
+    align-items: center;
+}
+
+.cat-page .cat-item-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+}
+
+.cat-page .cat-item-name {
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+    font-size: .94rem;
+}
+
+.cat-page .cat-item-main .cat-muted {
+    font-size: .78rem;
+    line-height: 1.5;
+}
+
+.cat-page .cat-menu {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.cat-page .cat-section {
+    gap: 16px;
+}
+
+.cat-page .cat-section + .cat-section {
+    margin-top: 8px;
+}
+
+.cat-overlay .cat-preview {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--page-bg);
+}
+
+.cat-overlay .cat-icon-grid {
+    gap: 8px;
+}
+
+.cat-overlay .cat-icon-grid button {
+    min-width: 0;
+    overflow: hidden;
+}
+
+@media (max-width: 900px) {
+    .cat-page .cat-grid {
+        grid-template-columns:
+            repeat(auto-fill, minmax(240px, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .cat-page .cat-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .cat-page .cat-item {
+        min-height: 84px;
+        padding: 14px;
+        gap: 12px;
+    }
+}
+
+/* END FINPILOT CATEGORY ICON FIX V1 */
+
