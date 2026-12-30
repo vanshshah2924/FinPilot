@@ -54,7 +54,17 @@ app.use("/api", async (req, res, next) => {
     await connectDB();
     next();
   } catch (error) {
-    console.error("Database connection failed:", error.name);
+    console.error("Database connection failed:", {
+  name: error.name,
+  code: error.code,
+  topology: error.reason?.type,
+  servers: Array.from(error.reason?.servers?.values() || []).map(s => ({
+    type: s.type,
+    errorName: s.error?.name,
+    errorCode: s.error?.code,
+    causeCode: s.error?.cause?.code
+  }))
+});
 
     res.status(503).json({
       success: false,
